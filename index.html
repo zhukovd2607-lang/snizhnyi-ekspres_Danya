@@ -735,6 +735,10 @@
             margin-top: 15px;
         }
         .intro-actions button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex: 0 1 auto;
             min-width: 165px;
             border: 0;
             border-radius: 12px;
@@ -751,10 +755,19 @@
             box-shadow: 0 3px 0 #b78316;
         }
         .intro-howto {
+            display: inline-flex !important;
+            visibility: visible !important;
+            opacity: 1 !important;
+            align-items: center;
+            justify-content: center;
             background: linear-gradient(180deg, #7dd3fc, #38a8df);
             color: #082b45;
+            border: 2px solid #1688bd !important;
             box-shadow: 0 3px 0 #1976a8;
+            position: relative;
+            z-index: 2;
         }
+        #introHowToBtn { display: inline-flex !important; }
         .intro-skip {
             background: linear-gradient(180deg, #f8fafc, #dbe5ef);
             color: #18324f;
