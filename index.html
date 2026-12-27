@@ -929,7 +929,84 @@
         .howto-close { display:block; width:100%; margin-top:15px; padding:13px; border:0; border-radius:10px; background:linear-gradient(#f8d47d,#d99a37); color:#492b13; font-weight:900; cursor:pointer; font-size:15px; }
         @media(max-width:700px) { .howto-content { font-size:14px; } .howto-content h2 { font-size:20px; } }
 
-</style>
+
+        /* Менш яскравий фон і чіткі кнопки карти */
+        body {
+            background: radial-gradient(ellipse at top, #294b5c 0%, #10283a 72%, #091827 100%);
+        }
+        .map-frame::before,
+        .map-frame.custom-bg::before {
+            content: '';
+            display: block;
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 20, 32, 0.30);
+            pointer-events: none;
+            z-index: 1;
+        }
+        #snowCanvas { opacity: .55; }
+        .loc-node, .loc-node:disabled {
+            opacity: 1;
+            filter: none;
+        }
+        .loc-node .wooden-sign {
+            background: #ffdf69;
+            color: #2b200b;
+            border: 2px solid #8b6415;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 800;
+            text-shadow: none;
+            box-shadow: 0 3px 0 #795315, 0 5px 10px rgba(0,0,0,.35);
+        }
+        .loc-node .loc-badge {
+            background: #fff0b0;
+            color: #3c2b0b;
+            border: 1px solid #8b6415;
+            font-size: 10px;
+            font-weight: 800;
+        }
+        .loc-node.unavailable .wooden-sign {
+            background: #b72d32;
+            color: #fff;
+            border-color: #ffe0df;
+            box-shadow: 0 3px 0 #751b20, 0 4px 10px rgba(0,0,0,.35);
+        }
+        .loc-node.unavailable .loc-badge {
+            background: #fce4e3;
+            color: #811c20;
+            border-color: #a42a30;
+        }
+        .loc-node.reachable .wooden-sign {
+            background: #18723d;
+            color: #fff;
+            border-color: #b9f5c9;
+            outline: 3px solid #73e79b;
+            box-shadow: 0 0 15px rgba(57,218,112,.65), 0 3px 0 #10552c;
+        }
+        .loc-node.reachable .loc-badge {
+            background: #e3f9e8;
+            color: #14552c;
+            border-color: #18723d;
+        }
+        .loc-node.visited .wooden-sign {
+            background: #dce8e1;
+            color: #243d2d;
+            border-color: #78917f;
+            box-shadow: 0 3px 0 #637c69;
+        }
+        .loc-node.visited .loc-badge {
+            background: #edf3ef;
+            color: #243d2d;
+            border-color: #78917f;
+        }
+        .loc-node.unavailable:hover { filter: none; }
+        @media (max-width:650px) {
+            .loc-node .wooden-sign { font-size: 11px; }
+            .loc-node .loc-badge { font-size: 9px; }
+        }
+
+    </style>
 </head>
 <body>
     <canvas id="snowCanvas"></canvas>
@@ -1342,11 +1419,11 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 const canReach = getReachableLocIds().has(loc.id);
-                btn.className = `loc-node ${visited ? 'visited' : (canReach ? 'reachable' : '')}`;
+                btn.className = `loc-node ${visited ? 'visited' : (canReach ? 'reachable' : (state.movesRemaining > 0 ? 'unavailable' : ''))}`;
                 btn.style.left = loc.x + '%';
                 btn.style.top = loc.y + '%';
                 btn.disabled = state.gameOver || visited || !canReach || state.movesRemaining <= 0;
-                btn.setAttribute('aria-label', `${loc.name}${canReach ? ', доступна' : ', недоступна'}`);
+                btn.setAttribute('aria-label', `${loc.name}${visited ? ', перевірено' : (canReach ? ', доступна' : ', недоступна')}`);
                 btn.onclick = () => visitLocation(loc.id);
 
                 btn.innerHTML = `
@@ -1355,7 +1432,7 @@
                         <span class="loc-subicon">${loc.sub}</span>
                     </div>
                     <div class="wooden-sign">${loc.name}</div>
-                    <div class="loc-badge">${visited ? '✓ Перевірено' : (canReach && state.movesRemaining > 0 ? '➜ Обрати' : '🔒 Не поруч')}</div>
+                    <div class="loc-badge">${visited ? '✓ Перевірено' : (canReach && state.movesRemaining > 0 ? '➜ Можна перейти' : (state.movesRemaining > 0 ? '⛔ Не можна' : 'Очікування ходу'))}</div>
                 `;
                 layer.appendChild(btn);
             });
