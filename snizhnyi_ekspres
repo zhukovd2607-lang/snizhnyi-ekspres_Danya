@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>СНІЖНИЙ ЕКСПРЕС • ДЕТЕКТИВ: ДЕ ПОДІВСЯ МІШОК? — ДАНЬКА ТВ</title>
+    <style>
+        :root {
+            --bg-night: #0b1b3a;
+            --bg-deep: #061126;
+            --gold: #f5c542;
+            --gold-dark: #b88a12;
+            --crimson: #c0392b;
+            --crimson-dark: #882117;
+            --pine: #1e6b3a;
+            --snow: #fffdf7;
+            --ink: #172542;
+            --panel-bg: rgba(11, 27, 58, 0.88);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+            background: radial-gradient(circle at 25% 15%, #16336b 0%, var(--bg-night) 55%, var(--bg-deep) 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Background Snow Canvas */
+        #snowCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .app-shell {
+            position: relative;
+            z-index: 5;
+            max-width: 1380px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex: 1;
+        }
+
+        /* ==================== HEADER ==================== */
+        .top-header {
+            background: linear-gradient(90deg, rgba(10, 26, 58, 0.94) 0%, rgba(16, 40, 84, 0.94) 50%, rgba(10, 26, 58, 0.94) 100%);
+            border: 2px solid var(--gold);
+            border-radius: 18px;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            flex-wrap: wrap;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            background: linear-gradient(135deg, #d63031 0%, var(--crimson-dark) 100%);
+            color: #fff;
+            border: 2px solid var(--gold);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-weight: 900;
+            font-size: 14px;
+            letter-spacing: 0.6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+            transition: transform 0.15s ease, filter 0.15s ease;
+        }
+
+        .brand-badge:hover {
+            transform: translateY(-1px) scale(1.03);
+            filter: brightness(1.08);
+        }
+
+        .header-title-wrap {
+            text-align: center;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .header-title {
+            font-size: clamp(14px, 1.8vw, 22px);
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clock-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(5, 16, 38, 0.85);
+            border: 2px solid var(--gold);
+            border-radius: 14px;
+            padding: 5px 12px;
+            font-weight: 800;
+            font-size: 13px;
+            color: var(--gold);
+            box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.5);
+        }
+
+        .clock-bar-wrap {
+            width: 56px;
+            height: 7px;
+            background: #172b54;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(245, 197, 66, 0.35);
+        }
+
+        .clock-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #27ae60, #f5c542, #c0392b);
+            transition: width 0.4s ease;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(245, 197, 66, 0.5);
+            color: #fff;
+            border-radius: 12px;
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: background 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(245, 197, 66, 0.25);
+        }
+
+        /* ==================== MAIN LAYOUT (~72% / ~28%) ==================== */
+        .main-layout {
+            display: grid;
+            grid-template-columns: 72% 1fr;
+            gap: 12px;
+            flex: 1;
+            min-height: 540px;
+        }
+
+        @media (max-width: 980px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== LEFT: ILLUSTRATED MAP ==================== */
+        .map-frame {
+            position: relative;
+            background: linear-gradient(180deg, #102a5c 0%, #193e7a 45%, #234f8c 100%);
+            border: 3px solid var(--gold);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 0 40px rgba(0, 0, 0, 0.35);
+            min-height: 520px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .map-frame.custom-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(8, 20, 44, 0.22);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Default snowy town background SVG accents */
+        .map-scenery {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Winding starry paths SVG */
+        #pathsSvg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        /* Map status pill */
+        .map-status {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 12;
+            background: rgba(11, 27, 58, 0.88);
+            border: 1.5px solid var(--gold);
+            color: #fff;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Location Nodes */
+        .loc-node {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 8;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.2s ease, filter 0.2s ease;
+            padding: 4px;
+        }
+
+        .loc-node:hover {
+            transform: translate(-50%, -54%) scale(1.06);
+            filter: drop-shadow(0 0 12px rgba(245, 197, 66, 0.75));
+        }
+
+        .loc-building {
+            width: 78px;
+            height: 78px;
+            border-radius: 20px;
+            background: radial-gradient(circle at 30% 25%, #fffdf7 0%, #e5effa 100%);
+            border: 3px solid var(--gold);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.45);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            font-size: 36px;
+        }
+
+        .loc-subicon {
+            position: absolute;
+            bottom: -4px;
+            right: -6px;
+            font-size: 18px;
+            background: #0b1b3a;
+            border: 1.5px solid var(--gold);
+            border-radius: 50%;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loc-node.visited .loc-building {
+            background: radial-gradient(circle at 30% 25%, #e8f8ee 0%, #c6ebd3 100%);
+            border-color: #27ae60;
+        }
+
+        .loc-node.reachable .loc-building {
+            animation: pulseGlow 1.3s infinite;
+            border-color: #ffe066;
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(245, 197, 66, 0.8), 0 8px 18px rgba(0, 0, 0, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 0 12px rgba(245, 197, 66, 0), 0 12px 24px rgba(245, 197, 66, 0.55);
+            }
+        }
+
+        /* Wooden Signboard */
+        .wooden-sign {
+            background: linear-gradient(180deg, #7c4d25 0%, #593314 100%);
+            border: 2px solid #d4a373;
+            color: #fff8e7;
+            padding: 3px 9px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 800;
+            text-align: center;
+            line-height: 1.2;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+            max-width: 145px;
+        }
+
+        .loc-badge {
+            font-size: 10px;
+            font-weight: 800;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: rgba(11, 27, 58, 0.85);
+            color: var(--gold);
+            border: 1px solid rgba(245, 197, 66, 0.5);
+        }
+
+        .loc-node.visited .loc-badge {
+            background: #1e6b3a;
+            color: #fff;
+            border-color: #a8f0c2;
+        }
+
+        /* Detective Token */
+        #detectiveToken {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            z-index: 15;
+            pointer-events: none;
+            transition: left 0.6s cubic-bezier(0.34, 1.45, 0.64, 1), top 0.6s cubic-bezier(0.34, 1.45, 0.64, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.6));
+        }
+
+        .token-circle {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+            border: 3px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            position: relative;
+        }
+
+        .token-flashlight {
+            position: absolute;
+            right: -8px;
+            bottom: -4px;
+            font-size: 18px;
+        }
+
+        .token-label {
+            background: var(--gold);
+            color: var(--ink);
+            font-size: 10px;
+            font-weight: 900;
+            padding: 1px 7px;
+            border-radius: 999px;
+            margin-top: -4px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Bottom-left Mini Panel: Detectives + Custom Background Upload */
+        .map-bottom-left {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            z-index: 12;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .detectives-badge {
+            background: rgba(11, 27, 58, 0.92);
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 6px 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+        }
+
+        .detectives-avatars {
+            font-size: 22px;
+            letter-spacing: -2px;
+        }
+
+        .detectives-text strong {
+            display: block;
+            font-size: 12px;
+            color: var(--gold);
+        }
+
+        .detectives-text span {
+            font-size: 10px;
+            color: #cbd5e1;
+        }
+
+        .upload-bg-btn {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(6px);
+            border: 1px dashed var(--gold);
+            color: #fff;
+            border-radius: 12px;
+            padding: 6px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .upload-bg-btn:hover {
+            background: rgba(245, 197, 66, 0.28);
+        }
+
+        /* ==================== RIGHT PANEL (~28%) ==================== */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .panel-card {
+            background: var(--panel-bg);
+            border: 2px solid var(--gold);
+            border-radius: 20px;
+            padding: 12px 14px;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+        }
+
+        .panel-title {
+            font-size: 14px;
+            font-weight: 900;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Dice Section */
+        .dice-zone {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .dice-box {
+            width: 68px;
+            height: 68px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #fffdf7 0%, #e6edf7 100%);
+            border: 3px solid var(--gold);
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: 900;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), inset 0 -3px 6px rgba(0, 0, 0, 0.1);
+            flex-shrink: 0;
+        }
+
+        .dice-sub {
+            font-size: 10px;
+            font-weight: 800;
+            color: var(--crimson);
+            margin-top: -2px;
+        }
+
+        .dice-rolling {
+            animation: diceShake 0.48s ease-in-out;
+        }
+
+        @keyframes diceShake {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-16deg) scale(1.1); }
+            50% { transform: rotate(16deg) scale(1.14); }
+            75% { transform: rotate(-8deg) scale(1.06); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .btn-gold {
+            background: linear-gradient(180deg, #ffe066 0%, var(--gold) 100%);
+            color: var(--ink);
+            border: none;
+            border-radius: 14px;
+            padding: 12px 14px;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 0 var(--gold-dark), 0 8px 18px rgba(0, 0, 0, 0.35);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            flex: 1;
+        }
+
+        .btn-gold:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 var(--gold-dark);
+        }
+
+        .btn-gold:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .dice-hint {
+            margin-top: 8px;
+            font-size: 12px;
+            color: #dbeafe;
+            text-align: center;
+        }
+
+        /* Deduction Notepad */
+        .suspect-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .suspect-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            padding: 7px 10px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: left;
+        }
+
+        .suspect-row:hover {
+            border-color: var(--gold);
+            background: rgba(245, 197, 66, 0.14);
+        }
+
+        .suspect-row.checked {
+            background: rgba(30, 107, 58, 0.38);
+            border-color: #4ade80;
+            color: #d1fae5;
+            text-decoration: line-through;
+        }
+
+        .suspect-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 6px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 900;
+        }
+
+        .suspect-row.checked .suspect-check {
+            background: #27ae60;
+            border-color: #bbf7d0;
+            color: #fff;
+        }
+
+        /* Opened Alibi Cards Strip */
+        .alibi-strip {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            min-height: 76px;
+        }
+
+        .alibi-empty {
+            font-size: 11px;
+            color: #94a3b8;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            text-align: center;
+        }
+
+        .mini-alibi-card {
+            min-width: 96px;
+            background: var(--snow);
+            color: var(--ink);
+            border: 2px solid var(--pine);
+            border-radius: 12px;
+            padding: 6px 5px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            flex-shrink: 0;
+        }
+
+        .mini-alibi-card .emoji {
+            font-size: 22px;
+            line-height: 1.1;
+        }
+
+        .mini-alibi-card .name {
+            font-size: 10px;
+            font-weight: 900;
+            margin-top: 2px;
+        }
+
+        .mini-alibi-card .place {
+            font-size: 9px;
+            color: var(--pine);
+            font-weight: 700;
+            margin-top: 1px;
+        }
+
+        /* Accuse Button */
+        .btn-crimson {
+            background: linear-gradient(180deg, #e74c3c 0%, var(--crimson) 100%);
+            color: #fff;
+            border: 2px solid var(--gold);
+            border-radius: 16px;
+            padding: 13px 16px;
+            font-size: 15px;
+            font-weight: 900;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            box-shadow: 0 5px 0 var(--crimson-dark), 0 10px 22px rgba(0, 0, 0, 0.45);
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            width: 100%;
+        }
+
+        .btn-crimson:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 var(--crimson-dark);
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(4, 12, 28, 0.82);
+            backdrop-filter: blur(5px);
+            z-index: 40;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: var(--snow);
+            color: var(--ink);
+            border: 4px solid var(--gold);
+            border-radius: 26px;
+            max-width: 440px;
+            width: 100%;
+            padding: 24px 20px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.86) translateY(14px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .modal-emoji {
+            font-size: 52px;
+            margin-bottom: 6px;
+        }
+
+        .modal-tag {
+            display: inline-block;
+            background: var(--pine);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 12px;
+            border-radius: 999px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 900;
+            color: var(--bg-night);
+            margin-bottom: 8px;
+        }
+
+        .modal-text {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #334155;
+            background: #f1f5f9;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .accuse-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .accuse-btn {
+            background: #fff;
+            border: 2px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 10px 8px;
+            cursor: pointer;
+            font-weight: 800;
+            color: var(--ink);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            transition: all 0.15s ease;
+        }
+
+        .accuse-btn:hover {
+            border-color: var(--crimson);
+            background: #fef2f2;
+            transform: translateY(-2px);
+        }
+
+        .accuse-btn .em {
+            font-size: 28px;
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            top: -14px;
+            z-index: 60;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        @keyframes confettiFall {
+            to { transform: translateY(108vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body>
+    <canvas id="snowCanvas"></canvas>
+
+    <div class="app-shell">
+        <!-- ==================== HEADER ==================== -->
+        <header class="top-header">
+            <a href="https://www.youtube.com/results?search_query=Данька+ТВ+Danya.life" target="_blank" rel="noopener noreferrer" class="brand-badge" title="Перейти на YouTube-канал Данька ТВ">
+                <span>🎄</span> ДАНЬКА ТВ
+            </a>
+
+            <div class="header-title-wrap">
+                <h1 class="header-title">СНІЖНИЙ ЕКСПРЕС • ДЕТЕКТИВ: ДЕ ПОДІВСЯ МІШОК?</h1>
+            </div>
+
+            <div class="header-controls">
+                <div class="clock-pill">
+                    <span>⏰</span>
+                    <span id="clockText">ЧАС: 17:00 / 18:00</span>
+                    <div class="clock-bar-wrap">
+                        <div id="clockBar" class="clock-bar-fill"></div>
+                    </div>
+                </div>
+                <button id="soundBtn" class="icon-btn" onclick="toggleSound()" title="Увімкнути/вимкнути звук">🔔</button>
+                <button class="icon-btn" onclick="startNewGame()" title="Почати нову гру">🔄</button>
+            </div>
+        </header>
+
+        <!-- ==================== MAIN AREA ==================== -->
+        <main class="main-layout">
+            <!-- LEFT: ILLUSTRATED WINTER MAP (~72%) -->
+            <section id="mapFrame" class="map-frame">
+                <!-- Decorative Scenery SVG -->
+                <svg class="map-scenery" viewBox="0 0 100 100" preserveAspectRatio="none">
+                    <!-- Soft snow hills -->
+                    <path d="M0,78 Q25,68 50,76 T100,72 L100,100 L0,100 Z" fill="rgba(255,255,255,0.14)"/>
+                    <path d="M0,88 Q35,80 70,90 T100,84 L100,100 L0,100 Z" fill="rgba(255,255,255,0.22)"/>
+                    <!-- Twinkling night stars -->
+                    <circle cx="10" cy="10" r="0.6" fill="#f5c542"/>
+                    <circle cx="28" cy="7" r="0.5" fill="#fff"/>
+                    <circle cx="44" cy="11" r="0.7" fill="#f5c542"/>
+                    <circle cx="66" cy="8" r="0.5" fill="#fff"/>
+                    <circle cx="88" cy="12" r="0.7" fill="#f5c542"/>
+                    <circle cx="94" cy="28" r="0.5" fill="#fff"/>
+                </svg>
+
+                <!-- Winding Starry Paths -->
+                <svg id="pathsSvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+
+                <!-- Status Banner -->
+                <div id="mapStatus" class="map-status">
+                    🔍 Кидай кубик або клікай на будь-яку локацію!
+                </div>
+
+                <!-- Locations Container -->
+                <div id="locationsLayer"></div>
+
+                <!-- Moving Detective Token -->
+                <div id="detectiveToken">
+                    <div class="token-circle">
+                        👦
+                        <span class="token-flashlight">🔦</span>
+                    </div>
+                    <span class="token-label">ДАНЬКА</span>
+                </div>
+
+                <!-- Bottom-left Detectives Badge + Upload Custom Art Background -->
+                <div class="map-bottom-left">
+                    <div class="detectives-badge">
+                        <div class="detectives-avatars">👦🐱</div>
+                        <div class="detectives-text">
+                            <strong>Данька та Пухнастик • Слідчі</strong>
+                            <span>Знайди забудька та врятуй свято!</span>
+                        </div>
+                    </div>
+
+                    <label class="upload-bg-btn" title="Вибери свій малюнок game_bg.jpg для фону карти">
+                        🖼️ Завантажити свій фон (game_bg.jpg)
+                        <input id="bgFileInput" type="file" accept="image/*" style="display:none;" onchange="handleBgUpload(event)">
+                    </label>
+                </div>
+            </section>
+
+            <!-- RIGHT: CONTROL PANEL (~28%) -->
+            <aside class="right-panel">
+                <!-- Dice Card -->
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span>🎲 Кубик таємниць</span>
+                        <span id="visitedCount" style="font-size:11px; color:#bfdbfe;">0 / 6 локацій</span>
+                    </div>
+                    <div class="dice-zone">
+                        <div id="diceBox" class="dice-box">
+                            <span id="diceSymbol">🎲</span>
+                            <span id="diceSub" class="dice-sub">СТАРТ</span>
+                        </div>
+                        <button id="rollBtn" class="btn-gold" onclick="rollDice()">
+                            КИДАТИ КУБИК
+                        </button>
+                    </div>
+                    <div id="diceHint" class="dice-hint">
+                        Натисни кнопку, щоб отримати підказку або хід!
+                    </div>
+                </div>
+
+                <!-- Deduction Notepad -->
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span>📓 Блокнот дедукції</span>
+                        <span style="font-size:10px; color:#cbd5e1; text-transform:none;">клікай для галочки</span>
+                    </div>
+                    <div id="suspectList" class="suspect-list"></div>
+                </div>
+
+                <!-- Opened Alibi Cards Strip -->
+                <div class="panel-card">
+                    <div class="panel-title">
+                        <span>🃏 Картки Алібі</span>
+                        <span id="alibiCount" style="font-size:11px; color:#86efac;">0 / 4</span>
+                    </div>
+                    <div id="alibiStrip" class="alibi-strip">
+                        <div class="alibi-empty">Відвідай локації на карті, щоб відкрити картки алібі!</div>
+                    </div>
+                </div>
+
+                <!-- Big Accuse Button -->
+                <button class="btn-crimson" onclick="openAccuseModal()">
+                    🎯 Я ЗНАЮ, ХТО ЦЕ!
+                </button>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Modal Overlay -->
+    <div id="modalOverlay" class="modal-overlay">
+        <div id="modalCard" class="modal-card"></div>
+    </div>
+
+    <script>
+        /* =========================================================
+           1. DATA: 6 Locations & 5 Suspects
+           ========================================================= */
+        const LOCATIONS = [
+            { id: 'bakery', name: 'Пекарня «Медовий пряник»', icon: '🥐', sub: '🍪', x: 19, y: 27 },
+            { id: 'post', name: 'Пошта Св. Миколая', icon: '📮', sub: '✉️', x: 48, y: 21 },
+            { id: 'rink', name: 'Сніговий Каток', icon: '⛸️', sub: '☃️', x: 78, y: 27 },
+            { id: 'station', name: 'Вокзал «Сніжний Експрес»', icon: '🚂', sub: '⭐', x: 24, y: 63 },
+            { id: 'workshop', name: 'Майстерня Іграшок', icon: '🧸', sub: '🟩', x: 54, y: 69 },
+            { id: 'tree', name: 'Головна Ялинка', icon: '🎄', sub: '✨', x: 82, y: 63 }
+        ];
+
+        const PATHS = [
+            ['bakery', 'post'],
+            ['post', 'rink'],
+            ['bakery', 'station'],
+            ['post', 'workshop'],
+            ['rink', 'tree'],
+            ['station', 'workshop'],
+            ['workshop', 'tree']
+        ];
+
+        const SUSPECTS = [
+            {
+                id: 'rudolf',
+                name: 'Олень Рудольф',
+                emoji: '🦌',
+                shortAlibi: 'Перевіряв упряж',
+                fullAlibi: 'Я начищав свій золотий дзвіночок біля воріт і перевіряв сани! Мішок я точно не брав!',
+                winStory: 'Олень Рудольф просто поклав мішок під теплу ковдру, щоб подарунки не замерзли перед вильотом, і забув сказати Даньці!'
+            },
+            {
+                id: 'olaf',
+                name: 'Сніговик Олаф',
+                emoji: '☃️',
+                shortAlibi: 'Катався на ковзанці',
+                fullAlibi: 'Ой, я весь час грався зі Сніговим Големом і катався на ковзанці! Я тут ні до чого!',
+                winStory: 'Сніговик Олаф переплутав мішок із запасом квадратних сніжок для Minecraft і сховав його в тіні!'
+            },
+            {
+                id: 'alice',
+                name: 'Лисичка Аліса',
+                emoji: '🦊',
+                shortAlibi: 'Була на пошті',
+                fullAlibi: 'Я сортувала святкові листи для глядачів «Данька ТВ» і пригощалася мандаринами!',
+                winStory: 'Лисичка Аліса вирішила, що в мішку лежать найкращі мандарини для вечірки, і просто занесла його ближче до столу!'
+            },
+            {
+                id: 'misha',
+                name: 'Ведмедик Міша',
+                emoji: '🐻',
+                shortAlibi: 'Купував пряники',
+                fullAlibi: 'Я стояв у черзі по медові пряники та обирав собі нову теплу шапку!',
+                winStory: 'Ведмедик Міша подумав, що великий мішок із подарунками — це його нова м’яка подушка, і примостився біля неї подрімати!'
+            },
+            {
+                id: 'cat',
+                name: 'Кіт Пухнастик',
+                emoji: '🐱',
+                shortAlibi: 'Грався біля ялинки',
+                fullAlibi: 'Мур-мяу! Я дивився на вогники ялинки і грів лапки! Мішка я не чіпав!',
+                winStory: 'Кіт Пухнастик почув, як усередині мішка щось весело дзенькає, і подумав, що це нова велика іграшка для котиків!'
+            }
+        ];
+
+        const DICE_FACES = [
+            { sym: '1', label: '1 крок', type: 'move' },
+            { sym: '2', label: '2 кроки', type: 'move' },
+            { sym: '3', label: '3 кроки', type: 'move' },
+            { sym: '🔍', label: 'Лупа!', type: 'clue' },
+            { sym: '⭐', label: 'Зірка!', type: 'star' }
+        ];
+
+        /* =========================================================
+           2. GAME STATE
+           ========================================================= */
+        let state = {
+            currentLocId: 'tree',
+            culpritId: null,
+            locEvents: {}, // { locId: { type: 'alibi'|'snowstorm'|'hint', suspectId?, text? } }
+            visitedLocs: new Set(),
+            checkedSuspects: new Set(),
+            openedAlibis: [], // [{ suspect, locName }]
+            minutesPassed: 0, // 0..60 (17:00 -> 18:00)
+            gameOver: false,
+            soundOn: true,
+            rolling: false
+        };
+
+        /* =========================================================
+           3. WEB AUDIO API (Festive Chimes)
+           ========================================================= */
+        let audioCtx = null;
+
+        function playTone(freq, dur = 0.2, type = 'triangle', delay = 0) {
+            if (!state.soundOn) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.08, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + dur);
+            } catch (e) {}
+        }
+
+        function playChime() {
+            playTone(523.25, 0.18, 'triangle', 0);
+            playTone(659.25, 0.22, 'triangle', 0.09);
+            playTone(783.99, 0.3, 'triangle', 0.18);
+        }
+
+        function playWinFanfare() {
+            [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+                playTone(f, 0.28, 'triangle', i * 0.11);
+            });
+        }
+
+        function toggleSound() {
+            state.soundOn = !state.soundOn;
+            document.getElementById('soundBtn').textContent = state.soundOn ? '🔔' : '🔕';
+        }
+
+        /* =========================================================
+           4. SETUP / RESET
+           ========================================================= */
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function startNewGame() {
+            closeModal();
+            document.querySelectorAll('.confetti').forEach(el => el.remove());
+
+            // Pick 1 random culprit among 5 suspects
+            const shuffledSuspects = shuffle(SUSPECTS);
+            state.culpritId = shuffledSuspects[0].id;
+            const innocents = shuffledSuspects.slice(1); // 4 innocent suspects
+
+            // Shuffle 6 locations: 4 get innocent alibis, 1 gets snowstorm, 1 gets hint from Cat
+            const shuffledLocs = shuffle(LOCATIONS);
+            state.locEvents = {};
+            innocents.forEach((sus, idx) => {
+                state.locEvents[shuffledLocs[idx].id] = { type: 'alibi', suspectId: sus.id };
+            });
+            state.locEvents[shuffledLocs[4].id] = {
+                type: 'snowstorm',
+                text: 'Ух, яка заметіль! Але Данька помітив сліди біля пошти — перевіряй інші будиночки та не забувай про блокнот!'
+            };
+            state.locEvents[shuffledLocs[5].id] = {
+                type: 'hint',
+                text: 'Підказка від Пухнастика: «Мур-мяу! У нашому блокноті є лише 4 картки алібі. Той, кого НЕМАЄ на картках, і є наш забудько!»'
+            };
+
+            state.currentLocId = 'tree';
+            state.visitedLocs = new Set();
+            state.checkedSuspects = new Set();
+            state.openedAlibis = [];
+            state.minutesPassed = 0;
+            state.gameOver = false;
+            state.rolling = false;
+
+            document.getElementById('diceSymbol').textContent = '🎲';
+            document.getElementById('diceSub').textContent = 'СТАРТ';
+            document.getElementById('rollBtn').disabled = false;
+            document.getElementById('diceHint').textContent = 'Натисни кнопку, щоб отримати підказку або хід!';
+            document.getElementById('mapStatus').textContent = '🔍 Кидай кубик або клікай на будь-яку локацію!';
+
+            renderMap();
+            renderSuspects();
+            renderAlibiStrip();
+            updateClock();
+            moveTokenVisual('tree');
+        }
+
+        /* =========================================================
+           5. RENDERING
+           ========================================================= */
+        function getLoc(id) { return LOCATIONS.find(l => l.id === id); }
+        function getSuspect(id) { return SUSPECTS.find(s => s.id === id); }
+
+        function renderMap() {
+            // Draw curved starry paths
+            const svg = document.getElementById('pathsSvg');
+            svg.innerHTML = '';
+            PATHS.forEach(([fromId, toId]) => {
+                const a = getLoc(fromId);
+                const b = getLoc(toId);
+                const mx = (a.x + b.x) / 2;
+                const my = (a.y + b.y) / 2 - 4;
+
+                const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                path.setAttribute('d', `M ${a.x} ${a.y} Q ${mx} ${my} ${b.x} ${b.y}`);
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', 'rgba(245, 197, 66, 0.72)');
+                path.setAttribute('stroke-width', '0.9');
+                path.setAttribute('stroke-dasharray', '1.8 1.6');
+                svg.appendChild(path);
+
+                // Small star at midpoint
+                const star = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+                star.setAttribute('cx', mx);
+                star.setAttribute('cy', my);
+                star.setAttribute('r', '0.75');
+                star.setAttribute('fill', '#ffe066');
+                svg.appendChild(star);
+            });
+
+            // Draw location nodes
+            const layer = document.getElementById('locationsLayer');
+            layer.innerHTML = '';
+            LOCATIONS.forEach(loc => {
+                const visited = state.visitedLocs.has(loc.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `loc-node ${visited ? 'visited' : 'reachable'}`;
+                btn.style.left = loc.x + '%';
+                btn.style.top = loc.y + '%';
+                btn.onclick = () => visitLocation(loc.id);
+
+                btn.innerHTML = `
+                    <div class="loc-building">
+                        <span>${loc.icon}</span>
+                        <span class="loc-subicon">${loc.sub}</span>
+                    </div>
+                    <div class="wooden-sign">${loc.name}</div>
+                    <div class="loc-badge">${visited ? '✓ Перевірено' : '? Клікни'}</div>
+                `;
+                layer.appendChild(btn);
+            });
+
+            document.getElementById('visitedCount').textContent = `${state.visitedLocs.size} / ${LOCATIONS.length} локацій`;
+        }
+
+        function moveTokenVisual(locId) {
+            const loc = getLoc(locId);
+            const token = document.getElementById('detectiveToken');
+            token.style.left = (loc.x - 4) + '%';
+            token.style.top = (loc.y - 10) + '%';
+        }
+
+        function renderSuspects() {
+            const list = document.getElementById('suspectList');
+            list.innerHTML = '';
+            SUSPECTS.forEach(s => {
+                const isChecked = state.checkedSuspects.has(s.id);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `suspect-row ${isChecked ? 'checked' : ''}`;
+                btn.onclick = () => {
+                    if (state.checkedSuspects.has(s.id)) state.checkedSuspects.delete(s.id);
+                    else state.checkedSuspects.add(s.id);
+                    playTone(460, 0.08, 'sine');
+                    renderSuspects();
+                };
+                btn.innerHTML = `
+                    <span>${s.emoji} &nbsp;${s.name}</span>
+                    <span class="suspect-check">${isChecked ? '✓' : ''}</span>
+                `;
+                list.appendChild(btn);
+            });
+        }
+
+        function renderAlibiStrip() {
+            const strip = document.getElementById('alibiStrip');
+            document.getElementById('alibiCount').textContent = `${state.openedAlibis.length} / 4`;
+            if (state.openedAlibis.length === 0) {
+                strip.innerHTML = '<div class="alibi-empty">Відвідай локації на карті, щоб відкрити картки алібі!</div>';
+                return;
+            }
+            strip.innerHTML = state.openedAlibis.map(item => `
+                <div class="mini-alibi-card">
+                    <div class="emoji">${item.suspect.emoji}</div>
+                    <div class="name">${item.suspect.name.split(' ')[1] || item.suspect.name}</div>
+                    <div class="place">✓ ${item.suspect.shortAlibi}</div>
+                </div>
+            `).join('');
+        }
+
+        function updateClock() {
+            const mins = Math.min(60, state.minutesPassed);
+            const txt = mins >= 60 ? 'ЧАС: 18:00 / 18:00' : `ЧАС: 17:${String(mins).padStart(2, '0')} / 18:00`;
+            document.getElementById('clockText').textContent = txt;
+            document.getElementById('clockBar').style.width = ((mins / 60) * 100) + '%';
+        }
+
+        /* =========================================================
+           6. GAMEPLAY ACTIONS
+           ========================================================= */
+        function rollDice() {
+            if (state.rolling || state.gameOver) return;
+            state.rolling = true;
+            const box = document.getElementById('diceBox');
+            const sym = document.getElementById('diceSymbol');
+            const sub = document.getElementById('diceSub');
+            box.classList.add('dice-rolling');
+            playTone(380, 0.08, 'triangle');
+
+            let ticks = 0;
+            const timer = setInterval(() => {
+                const face = DICE_FACES[Math.floor(Math.random() * DICE_FACES.length)];
+                sym.textContent = face.sym;
+                sub.textContent = '...';
+                ticks++;
+                if (ticks >= 7) {
+                    clearInterval(timer);
+                    box.classList.remove('dice-rolling');
+                    const finalFace = DICE_FACES[Math.floor(Math.random() * DICE_FACES.length)];
+                    sym.textContent = finalFace.sym;
+                    sub.textContent = finalFace.label;
+                    state.rolling = false;
+                    playChime();
+
+                    if (finalFace.type === 'clue') {
+                        const nextUnvisited = LOCATIONS.find(l => !state.visitedLocs.has(l.id));
+                        if (nextUnvisited) {
+                            document.getElementById('diceHint').textContent = `🔍 Лупа підказує: зазирни в «${nextUnvisited.name}»!`;
+                        }
+                    } else if (finalFace.type === 'star') {
+                        document.getElementById('diceHint').textContent = '⭐ Зірка удачі! Клікай на будь-який будиночок без витрати часу!';
+                    } else {
+                        document.getElementById('diceHint').textContent = `Випало «${finalFace.label}»! Обирай локацію на карті!`;
+                    }
+                }
+            }, 65);
+        }
+
+        function visitLocation(locId) {
+            if (state.gameOver) return;
+            state.currentLocId = locId;
+            moveTokenVisual(locId);
+            playTone(587.33, 0.14, 'triangle');
+
+            const loc = getLoc(locId);
+            const alreadyVisited = state.visitedLocs.has(locId);
+            if (!alreadyVisited) {
+                state.visitedLocs.add(locId);
+                state.minutesPassed = Math.min(60, state.minutesPassed + 10);
+                updateClock();
+            }
+
+            const ev = state.locEvents[locId];
+            if (ev.type === 'alibi') {
+                const s = getSuspect(ev.suspectId);
+                if (!alreadyVisited) {
+                    state.checkedSuspects.add(s.id);
+                    state.openedAlibis.push({ suspect: s, locName: loc.name });
+                    renderSuspects();
+                    renderAlibiStrip();
+                }
+                showModal(`
+                    <div class="modal-emoji">${s.emoji}</div>
+                    <div class="modal-tag">Алібі • ${loc.name}</div>
+                    <h3 class="modal-title">${s.name}</h3>
+                    <div class="modal-text">«${s.fullAlibi}»</div>
+                    <p style="font-size:12px; color:#1e6b3a; font-weight:800; margin-bottom:14px;">
+                        ✓ Героя автоматично відмічено в Блокноті дедукції!
+                    </p>
+                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Зрозуміло, далі!</button>
+                `);
+                playChime();
+            } else if (ev.type === 'snowstorm') {
+                showModal(`
+                    <div class="modal-emoji">❄️</div>
+                    <div class="modal-tag" style="background:#0284c7;">Снігова заметіль • ${loc.name}</div>
+                    <h3 class="modal-title">Ого, сніжки літають!</h3>
+                    <div class="modal-text">${ev.text}</div>
+                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Рушаємо далі!</button>
+                `);
+            } else {
+                showModal(`
+                    <div class="modal-emoji">🐱</div>
+                    <div class="modal-tag" style="background:#b45309;">Підказка від Пухнастика</div>
+                    <h3 class="modal-title">Секретний слід!</h3>
+                    <div class="modal-text">${ev.text}</div>
+                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Дякую, Пухнастику!</button>
+                `);
+                playChime();
+            }
+
+            renderMap();
+            document.getElementById('mapStatus').textContent = `Ти зараз у локації: ${loc.name}`;
+        }
+
+        function openAccuseModal() {
+            if (state.gameOver) return;
+            const buttons = SUSPECTS.map(s => `
+                <button class="accuse-btn" onclick="checkAccusation('${s.id}')">
+                    <span class="em">${s.emoji}</span>
+                    <span>${s.name}</span>
+                </button>
+            `).join('');
+
+            showModal(`
+                <div class="modal-emoji">🎯</div>
+                <h3 class="modal-title">Хто забудько?</h3>
+                <p style="font-size:13px; color:#475569; margin-bottom:12px;">
+                    Обери героя, який випадково прихопив мішок із подарунками:
+                </p>
+                <div class="accuse-grid">${buttons}</div>
+                <button onclick="closeModal()" style="background:none; border:none; color:#64748b; font-weight:700; cursor:pointer; text-decoration:underline;">
+                    Повернутися на карту
+                </button>
+            `);
+        }
+
+        function checkAccusation(suspectId) {
+            const s = getSuspect(suspectId);
+            if (suspectId === state.culpritId) {
+                state.gameOver = true;
+                document.getElementById('rollBtn').disabled = true;
+                playWinFanfare();
+                launchConfetti();
+                showModal(`
+                    <div class="modal-emoji">🎉 ${s.emoji}</div>
+                    <div class="modal-tag">Справу розкрито • Данька ТВ</div>
+                    <h3 class="modal-title">УРА! Ти знайшов мішок!</h3>
+                    <div class="modal-text">${s.winStory}</div>
+                    <p style="font-size:13px; font-weight:800; color:#c0392b; margin-bottom:14px;">
+                        👦 Данька і 🐱 Пухнастик вітають тебе з перемогою!
+                    </p>
+                    <button class="btn-crimson" onclick="startNewGame()">🔄 Нова гра</button>
+                `);
+            } else {
+                state.checkedSuspects.add(suspectId);
+                renderSuspects();
+                showModal(`
+                    <div class="modal-emoji">😅</div>
+                    <h3 class="modal-title" style="color:#c0392b;">Не зовсім!</h3>
+                    <div class="modal-text">
+                        ${s.emoji} <strong>${s.name}</strong> точно не брав мішок — він допомагав готуватися до свята! Ми вже викреслили його у твоєму блокноті.
+                    </div>
+                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Спробувати ще раз</button>
+                `);
+            }
+        }
+
+        function showModal(html) {
+            document.getElementById('modalCard').innerHTML = html;
+            document.getElementById('modalOverlay').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('modalOverlay').classList.remove('open');
+        }
+
+        function launchConfetti() {
+            const colors = ['#f5c542', '#c0392b', '#27ae60', '#7dd3fc', '#ffffff'];
+            for (let i = 0; i < 70; i++) {
+                const c = document.createElement('div');
+                c.className = 'confetti';
+                c.style.left = Math.random() * 100 + 'vw';
+                c.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                c.style.animationDuration = (2 + Math.random() * 2.2) + 's';
+                c.style.animationDelay = (Math.random() * 0.4) + 's';
+                document.body.appendChild(c);
+            }
+        }
+
+        function handleBgUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const frame = document.getElementById('mapFrame');
+                frame.style.backgroundImage = `url('${e.target.result}')`;
+                frame.classList.add('custom-bg');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* =========================================================
+           7. FALLING SNOW CANVAS
+           ========================================================= */
+        function initSnow() {
+            const canvas = document.getElementById('snowCanvas');
+            const ctx = canvas.getContext('2d');
+            let w = canvas.width = window.innerWidth;
+            let h = canvas.height = window.innerHeight;
+
+            const flakes = Array.from({ length: 80 }, () => ({
+                x: Math.random() * w,
+                y: Math.random() * h,
+                r: 1.5 + Math.random() * 2.8,
+                s: 0.4 + Math.random() * 0.9,
+                d: (Math.random() - 0.5) * 0.45
+            }));
+
+            window.addEventListener('resize', () => {
+                w = canvas.width = window.innerWidth;
+                h = canvas.height = window.innerHeight;
+            });
+
+            function loop() {
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.72)';
+                ctx.beginPath();
+                for (const f of flakes) {
+                    ctx.moveTo(f.x, f.y);
+                    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                    f.y += f.s;
+                    f.x += f.d;
+                    if (f.y > h) { f.y = -6; f.x = Math.random() * w; }
+                    if (f.x > w) f.x = 0;
+                    if (f.x < 0) f.x = w;
+                }
+                ctx.fill();
+                requestAnimationFrame(loop);
+            }
+            loop();
+        }
+
+        window.onload = function () {
+            initSnow();
+            startNewGame();
+        };
+    </script>
+</body>
+</html>
