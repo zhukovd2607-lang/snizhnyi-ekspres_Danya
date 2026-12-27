@@ -735,10 +735,6 @@
             margin-top: 15px;
         }
         .intro-actions button {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex: 0 1 auto;
             min-width: 165px;
             border: 0;
             border-radius: 12px;
@@ -754,24 +750,10 @@
             color: #3b2a00;
             box-shadow: 0 3px 0 #b78316;
         }
-        .intro-howto {
-            display: inline-flex !important;
-            visibility: visible !important;
-            opacity: 1 !important;
-            align-items: center;
-            justify-content: center;
-            background: linear-gradient(180deg, #7dd3fc, #38a8df);
-            color: #082b45;
-            border: 2px solid #1688bd !important;
-            box-shadow: 0 3px 0 #1976a8;
-            position: relative;
-            z-index: 2;
-        }
-        #introHowToBtn { display: inline-flex !important; }
         .intro-skip {
-            background: linear-gradient(180deg, #f8fafc, #dbe5ef);
-            color: #18324f;
-            box-shadow: 0 3px 0 #aab8c8;
+            background: #e5edf7;
+            color: #17365f;
+            box-shadow: 0 3px 0 #bdcbdc;
         }
         @media (max-width: 520px) {
             .intro-overlay { padding: 10px; }
@@ -779,33 +761,6 @@
             .intro-actions { gap: 9px; margin-top: 13px; }
             .intro-actions button { flex: 1 1 140px; min-width: 0; padding: 11px 10px; }
         }
-
-        /* ==================== HELP VIDEO POPUP ==================== */
-        .help-video-overlay {
-            position: fixed; inset: 0; z-index: 1100; display: none;
-            align-items: center; justify-content: center; padding: 16px;
-            background: rgba(5, 18, 42, .82); backdrop-filter: blur(5px);
-        }
-        .help-video-overlay.open { display: flex; }
-        .help-video-panel {
-            position: relative; width: min(680px, 100%); padding: 20px;
-            border: 3px solid #f2c94c; border-radius: 20px;
-            background: linear-gradient(150deg,#fff 0%,#edf7ff 100%);
-            box-shadow: 0 18px 55px rgba(0,0,0,.5); text-align: center;
-        }
-        .help-video-title { margin: 0 42px 14px; color: #123568; font-size: clamp(18px,2.5vw,24px); font-weight: 1000; }
-        .help-video-close {
-            position: absolute; top: 9px; right: 10px; width: 36px; height: 36px;
-            border: 0; border-radius: 50%; background: #173b61; color: white;
-            font-size: 25px; line-height: 1; cursor: pointer;
-        }
-        .help-video-frame {
-            position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
-            border: 3px solid white; border-radius: 14px; background: #07152f;
-            box-shadow: 0 5px 18px rgba(15,45,85,.22);
-        }
-        .help-video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
-        @media(max-width:520px) { .help-video-panel { padding: 15px 11px; } }
 
         /* ==================== MODAL ==================== */
         .modal-overlay {
@@ -1145,26 +1100,23 @@
 <body>
     <canvas id="snowCanvas"></canvas>
 
-    <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Вступні відео до гри">
+    <div id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Вступне відео до гри">
         <div class="intro-panel">
             <div class="intro-title">🎄 Вітаємо у «Сніжному експресі»!</div>
-            <p class="intro-subtitle" id="introSubtitle">Перед початком детективної пригоди переглянь коротке відео від Даньки.</p>
-            <div class="intro-video-wrap" id="introVideoWrap">
-                <div id="introVideo"></div>
+            <p class="intro-subtitle">Перед початком детективної пригоди переглянь коротке відео від Даньки.</p>
+            <div class="intro-video-wrap">
+                <iframe
+                    id="introVideo"
+                    src="https://www.youtube.com/embed/g828MHDPK48?autoplay=1&mute=0&playsinline=1&rel=0"
+                    allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                    allowfullscreen
+                    title="Вступне відео до гри Сніжний експрес">
+                </iframe>
             </div>
             <div class="intro-actions">
-                <button class="intro-start" id="introStartBtn" type="button" onclick="closeIntroVideo()">▶ ПОЧАТИ ГРУ</button>
-                <button class="intro-howto" id="introHowToBtn" type="button" onclick="playHowToVideo()">❓ ЯК ГРАТИ?</button>
-                <button class="intro-skip" id="introSkipBtn" type="button" onclick="closeIntroVideo()">⏭ ПРОПУСТИТИ</button>
+                <button class="intro-start" type="button" onclick="closeIntroVideo()">▶ ПОЧАТИ ГРУ</button>
+                <button class="intro-skip" type="button" onclick="closeIntroVideo()">⏭ ПРОПУСТИТИ</button>
             </div>
-        </div>
-    </div>
-
-    <div id="helpVideoOverlay" class="help-video-overlay" role="dialog" aria-modal="true" aria-label="Відеоінструкція">
-        <div class="help-video-panel">
-            <button class="help-video-close" type="button" onclick="closeHowToPopup()" aria-label="Закрити відео">×</button>
-            <div class="help-video-title">❓ Як грати у «Сніжний експрес»?</div>
-            <div class="help-video-frame"><div id="helpVideoPlayer"></div></div>
         </div>
     </div>
 
@@ -1291,7 +1243,7 @@
 
                 <!-- Big Accuse Button -->
                 
-                <button class="btn-help" type="button" onclick="openHowToPopup()" title="Переглянути відеоінструкцію прямо у грі">
+                <button class="btn-help" type="button" onclick="openHowToPlay()">
                     ❓ ЯК ГРАТИ?
                 </button>
 
@@ -1902,109 +1854,12 @@
         }
 
 
-        // YouTube IFrame API: після завершення вступного або інструкційного відео
-        // відповідне відеовіконечко автоматично закривається.
-        let introPlayer = null;
-        let helpVideoPlayer = null;
-        let introStage = 'welcome'; // welcome -> howto -> closed
-
-        function onYouTubeIframeAPIReady() {
-            const mount = document.getElementById('introVideo');
-            if (mount && !introPlayer) {
-                introPlayer = new YT.Player('introVideo', {
-                    width: '100%', height: '100%', videoId: 'g828MHDPK48',
-                    playerVars: { autoplay: 1, mute: 0, playsinline: 1, rel: 0, controls: 1 },
-                    events: {
-                        onReady: function (event) { try { event.target.unMute(); event.target.setVolume(100); event.target.playVideo(); } catch (e) {} },
-                        onStateChange: function (event) { if (event.data === YT.PlayerState.ENDED) closeIntroVideo(); }
-                    }
-                });
-            }
-            if (document.getElementById('helpVideoOverlay')?.classList.contains('open')) createHowToPopupPlayer();
-        }
-
-        function playHowToVideo() {
-            if (!introPlayer || !window.YT || introStage === 'closed') return;
-            introStage = 'howto';
-            const subtitle = document.getElementById('introSubtitle');
-            if (subtitle) subtitle.textContent = 'Як грати у «Сніжний експрес» — дивись відеоінструкцію!';
-            try { introPlayer.loadVideoById({ videoId: '4cWFFqfOGME' }); introPlayer.unMute(); introPlayer.setVolume(100); introPlayer.playVideo(); } catch (e) {}
-        }
-
         function closeIntroVideo() {
             const overlay = document.getElementById('introOverlay');
-            if (introPlayer) { try { introPlayer.stopVideo(); introPlayer.destroy(); } catch (e) {} introPlayer = null; }
+            const video = document.getElementById('introVideo');
+            if (video) video.src = 'about:blank'; // зупиняємо відтворення після закриття заставки
             if (overlay) overlay.style.display = 'none';
-            introStage = 'closed';
         }
-
-        function openHowToPopup() {
-            const overlay = document.getElementById('helpVideoOverlay');
-            if (!overlay) return;
-            overlay.classList.add('open');
-            if (helpVideoPlayer) {
-                try { helpVideoPlayer.unMute(); helpVideoPlayer.setVolume(100); helpVideoPlayer.playVideo(); } catch (e) {}
-                return;
-            }
-            if (window.YT && window.YT.Player) createHowToPopupPlayer();
-        }
-
-        function createHowToPopupPlayer() {
-            if (helpVideoPlayer || !window.YT || !window.YT.Player) return;
-            helpVideoPlayer = new YT.Player('helpVideoPlayer', {
-                width: '100%', height: '100%', videoId: '4cWFFqfOGME',
-                // Відтворюємо інструкцію всередині спливаючого вікна гри.
-                // Приховуємо стандартну панель керування, щоб не провокувати
-                // випадковий перехід на сайт YouTube під час перегляду.
-                playerVars: {
-                    autoplay: 1,
-                    playsinline: 1,
-                    rel: 0,
-                    controls: 0,
-                    modestbranding: 1,
-                    fs: 0,
-                    disablekb: 1,
-                    iv_load_policy: 3
-                },
-                events: {
-                    onReady: function (event) { try { event.target.unMute(); event.target.setVolume(100); event.target.playVideo(); } catch (e) {} },
-                    onStateChange: function (event) {
-                        if (event.data === YT.PlayerState.ENDED) closeHowToPopup();
-                    },
-                    onError: function () {
-                        const frame = document.querySelector('.help-video-frame');
-                        if (frame) frame.innerHTML = '<div style="color:white;padding:24px;font-weight:700;">Не вдалося відтворити відео у віконечку. Можливо, автор відео обмежив вбудований перегляд.</div>';
-                    }
-                }
-            });
-        }
-
-        function closeHowToPopup() {
-            const overlay = document.getElementById('helpVideoOverlay');
-            if (overlay) overlay.classList.remove('open');
-            if (helpVideoPlayer) {
-                try { helpVideoPlayer.stopVideo(); helpVideoPlayer.destroy(); } catch (e) {}
-                helpVideoPlayer = null;
-            }
-            const mount = document.getElementById('helpVideoPlayer');
-            if (mount) mount.innerHTML = '';
-        }
-
-        // Завантажуємо API YouTube після того, як розмітка сторінки вже створена.
-        (function loadYouTubeIframeAPI() {
-            if (window.YT && window.YT.Player) {
-                onYouTubeIframeAPIReady();
-                if (document.getElementById('helpVideoOverlay')?.classList.contains('open')) createHowToPopupPlayer();
-                return;
-            }
-            const tag = document.createElement('script');
-            tag.src = 'https://www.youtube.com/iframe_api';
-            tag.onload = function () {
-                if (window.YT && window.YT.Player && document.getElementById('helpVideoOverlay')?.classList.contains('open')) createHowToPopupPlayer();
-            };
-            const firstScript = document.getElementsByTagName('script')[0];
-            firstScript.parentNode.insertBefore(tag, firstScript);
-        })();
 
         window.onload = function () {
             initSnow();
@@ -2012,7 +1867,24 @@
         };
     
 
-
+        function openHowToPlay() {
+            const card = document.getElementById('modalCard');
+            const overlay = document.getElementById('modalOverlay');
+            card.innerHTML = `
+                <div class="howto-content">
+                    <h2>❄️ Як грати в «Сніжний експрес»?</h2>
+                    <p class="howto-lead">Допоможи Даньці та Пухнастику знайти, хто забрав мішок із подарунками!</p>
+                    <div class="howto-step"><span class="howto-num">1</span><div><strong>Почни розслідування.</strong><br>Ти стартуєш біля Головної ялинки. Натисни «Кидати кубик», щоб отримати хід або підказку.</div></div>
+                    <div class="howto-step"><span class="howto-num">2</span><div><strong>Подорожуй містечком.</strong><br>Обирай підсвічені сусідні локації, з'єднані чарівними доріжками. Число на кубику показує кількість переходів. Кожну локацію можна перевірити лише один раз.</div></div>
+                    <div class="howto-step"><span class="howto-num">3</span><div><strong>Збирай картки алібі.</strong><br>У чотирьох локаціях знайдеш картки невинних героїв. Уважно прочитай, що вони робили, коли зник мішок.</div></div>
+                    <div class="howto-step"><span class="howto-num">4</span><div><strong>Шукай підказки.</strong><br>В одній локації на тебе чекає заметіль, а в іншій — підказка від Пухнастика. Продовжуй розслідування!</div></div>
+                    <div class="howto-step"><span class="howto-num">5</span><div><strong>Роби позначки в блокноті.</strong><br>Натискай на імена підозрюваних, щоб позначати свої здогадки та не заплутатися.</div></div>
+                    <div class="howto-step"><span class="howto-num">6</span><div><strong>Розкрий таємницю!</strong><br>Коли збереш усі чотири картки алібі, натисни «Я знаю, хто це!» та обери героя, якого немає серед карток. Саме він забрав мішок!</div></div>
+                    <div class="howto-tip">⭐ <strong>Порада детектива:</strong> чотири герої мають алібі, а один — ні. Уважно порівняй усі картки!<br><br>🎲 <strong>Зірка</strong> дає безкоштовний перехід.<br>🔍 <strong>Лупа</strong> підказує найближчу неперевірену локацію.</div>
+                    <button class="howto-close" type="button" onclick="closeModal()">ЗРОЗУМІЛО! ГРАЄМО ДАЛІ</button>
+                </div>`;
+            overlay.classList.add('active');
+        }
 
 </script>
 </body>
