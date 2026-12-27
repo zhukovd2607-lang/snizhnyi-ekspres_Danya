@@ -1928,7 +1928,7 @@
             introStage = 'howto';
             const subtitle = document.getElementById('introSubtitle');
             if (subtitle) subtitle.textContent = 'Як грати у «Сніжний експрес» — дивись відеоінструкцію!';
-            try { introPlayer.loadVideoById({ videoId: '4cWFFqfOGME' }); introPlayer.mute(); } catch (e) {}
+            try { introPlayer.loadVideoById({ videoId: '4cWFFqfOGME' }); introPlayer.unMute(); introPlayer.setVolume(100); introPlayer.playVideo(); } catch (e) {}
         }
 
         function closeIntroVideo() {
@@ -1943,7 +1943,7 @@
             if (!overlay) return;
             overlay.classList.add('open');
             if (helpVideoPlayer) {
-                try { helpVideoPlayer.playVideo(); } catch (e) {}
+                try { helpVideoPlayer.unMute(); helpVideoPlayer.setVolume(100); helpVideoPlayer.playVideo(); } catch (e) {}
                 return;
             }
             if (window.YT && window.YT.Player) createHowToPopupPlayer();
@@ -1967,7 +1967,7 @@
                     iv_load_policy: 3
                 },
                 events: {
-                    onReady: function (event) { try { event.target.playVideo(); } catch (e) {} },
+                    onReady: function (event) { try { event.target.unMute(); event.target.setVolume(100); event.target.playVideo(); } catch (e) {} },
                     onStateChange: function (event) {
                         if (event.data === YT.PlayerState.ENDED) closeHowToPopup();
                     },
