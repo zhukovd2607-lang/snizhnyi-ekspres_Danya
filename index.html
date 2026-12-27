@@ -755,6 +755,11 @@
             color: #082b45;
             box-shadow: 0 3px 0 #1976a8;
         }
+        .intro-skip {
+            background: linear-gradient(180deg, #f8fafc, #dbe5ef);
+            color: #18324f;
+            box-shadow: 0 3px 0 #aab8c8;
+        }
         @media (max-width: 520px) {
             .intro-overlay { padding: 10px; }
             .intro-panel { width: 100%; border-radius: 17px; padding: 14px 11px; }
@@ -1110,6 +1115,7 @@
             <div class="intro-actions">
                 <button class="intro-start" id="introStartBtn" type="button" onclick="closeIntroVideo()">▶ ПОЧАТИ ГРУ</button>
                 <button class="intro-howto" id="introHowToBtn" type="button" onclick="playHowToVideo()">❓ ЯК ГРАТИ?</button>
+                <button class="intro-skip" id="introSkipBtn" type="button" onclick="closeIntroVideo()">⏭ ПРОПУСТИТИ</button>
             </div>
         </div>
     </div>
