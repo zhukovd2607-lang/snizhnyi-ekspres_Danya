@@ -674,7 +674,7 @@
         }
 
 
-        /* ==================== INTRO VIDEO ==================== */
+        /* ==================== INTRO VIDEO - COMPACT WINTER CARD ==================== */
         .intro-overlay {
             position: fixed;
             inset: 0;
@@ -682,40 +682,43 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 18px;
-            background: rgba(3, 10, 27, .94);
-            backdrop-filter: blur(8px);
+            padding: 16px;
+            background: rgba(5, 18, 42, .76);
+            backdrop-filter: blur(5px);
         }
         .intro-panel {
-            width: min(920px, 100%);
-            max-height: 96vh;
+            width: min(660px, 100%);
+            max-height: 92vh;
             overflow-y: auto;
-            padding: clamp(16px, 3vw, 28px);
-            border: 3px solid var(--gold);
-            border-radius: 24px;
-            background: linear-gradient(145deg, #102a58, #07152f);
-            box-shadow: 0 22px 70px rgba(0,0,0,.65);
+            padding: clamp(15px, 2.4vw, 22px);
+            border: 3px solid #f2c94c;
+            border-radius: 22px;
+            background: linear-gradient(150deg, #ffffff 0%, #edf7ff 58%, #dceeff 100%);
+            box-shadow: 0 18px 55px rgba(0,0,0,.42), inset 0 0 0 1px rgba(255,255,255,.9);
             text-align: center;
         }
         .intro-title {
-            color: #ffe08a;
-            font-size: clamp(20px, 3vw, 30px);
+            color: #123568;
+            font-size: clamp(19px, 2.5vw, 25px);
+            line-height: 1.2;
             font-weight: 1000;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
         .intro-subtitle {
-            color: #f8fafc;
-            font-size: clamp(13px, 2vw, 16px);
-            margin-bottom: 18px;
+            color: #435875;
+            font-size: clamp(12px, 1.7vw, 14px);
+            margin: 0 0 13px;
         }
         .intro-video-wrap {
             position: relative;
-            width: 100%;
+            width: min(100%, 560px);
+            margin: 0 auto;
             aspect-ratio: 16 / 9;
             overflow: hidden;
-            border: 2px solid rgba(245,197,66,.8);
-            border-radius: 14px;
-            background: #000;
+            border: 3px solid #ffffff;
+            border-radius: 15px;
+            background: #07152f;
+            box-shadow: 0 5px 18px rgba(15, 45, 85, .22);
         }
         .intro-video-wrap iframe {
             position: absolute;
@@ -728,27 +731,35 @@
             display: flex;
             justify-content: center;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 18px;
+            gap: 10px;
+            margin-top: 15px;
         }
         .intro-actions button {
-            min-width: 190px;
-            border: 2px solid #ffe7a3;
-            border-radius: 13px;
-            padding: 13px 22px;
-            font-size: 16px;
+            min-width: 165px;
+            border: 0;
+            border-radius: 12px;
+            padding: 11px 19px;
+            font-size: 14px;
             font-weight: 900;
             cursor: pointer;
-            transition: transform .15s ease, filter .15s ease;
+            transition: transform .15s ease, filter .15s ease, box-shadow .15s ease;
         }
-        .intro-actions button:hover { transform: translateY(-2px); filter: brightness(1.08); }
-        .intro-start { background: linear-gradient(#f8d66d, #e5a91b); color: #392600; box-shadow: 0 4px 0 #9b6b08; }
-        .intro-skip { background: #e8eef8; color: #142747; box-shadow: 0 4px 0 #9aa9bf; }
+        .intro-actions button:hover { transform: translateY(-2px); filter: brightness(1.05); }
+        .intro-start {
+            background: linear-gradient(180deg, #f9d96e, #edb72e);
+            color: #3b2a00;
+            box-shadow: 0 3px 0 #b78316;
+        }
+        .intro-skip {
+            background: #e5edf7;
+            color: #17365f;
+            box-shadow: 0 3px 0 #bdcbdc;
+        }
         @media (max-width: 520px) {
-            .intro-overlay { padding: 8px; }
-            .intro-panel { border-radius: 17px; padding: 14px 10px; }
-            .intro-actions { gap: 9px; }
-            .intro-actions button { width: 100%; min-width: 0; }
+            .intro-overlay { padding: 10px; }
+            .intro-panel { width: 100%; border-radius: 17px; padding: 14px 11px; }
+            .intro-actions { gap: 9px; margin-top: 13px; }
+            .intro-actions button { flex: 1 1 140px; min-width: 0; padding: 11px 10px; }
         }
 
         /* ==================== MODAL ==================== */
