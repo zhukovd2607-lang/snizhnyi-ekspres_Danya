@@ -768,11 +768,6 @@
             z-index: 2;
         }
         #introHowToBtn { display: inline-flex !important; }
-        .intro-sound {
-            background: linear-gradient(180deg, #bbf7d0, #4ade80);
-            color: #064e3b;
-            box-shadow: 0 3px 0 #16834a;
-        }
         .intro-skip {
             background: linear-gradient(180deg, #f8fafc, #dbe5ef);
             color: #18324f;
@@ -1159,7 +1154,6 @@
             </div>
             <div class="intro-actions">
                 <button class="intro-start" id="introStartBtn" type="button" onclick="closeIntroVideo()">▶ ПОЧАТИ ГРУ</button>
-                <button class="intro-sound" id="introSoundBtn" type="button" onclick="enableIntroSound()">🔊 УВІМКНУТИ ЗВУК</button>
                 <button class="intro-howto" id="introHowToBtn" type="button" onclick="playHowToVideo()">❓ ЯК ГРАТИ?</button>
                 <button class="intro-skip" id="introSkipBtn" type="button" onclick="closeIntroVideo()">⏭ ПРОПУСТИТИ</button>
             </div>
@@ -1929,18 +1923,6 @@
             if (document.getElementById('helpVideoOverlay')?.classList.contains('open')) createHowToPopupPlayer();
         }
 
-        // Браузери блокують автоматичний звук без взаємодії користувача.
-        // Ця кнопка вмикає звук першого відео після одного натискання.
-        function enableIntroSound() {
-            if (!introPlayer) return;
-            try {
-                introPlayer.unMute();
-                introPlayer.setVolume(100);
-                introPlayer.playVideo();
-                const soundButton = document.getElementById('introSoundBtn');
-                if (soundButton) soundButton.textContent = '🔊 ЗВУК УВІМКНЕНО';
-            } catch (e) {}
-        }
 
         function playHowToVideo() {
             if (!introPlayer || !window.YT || introStage === 'closed') return;
