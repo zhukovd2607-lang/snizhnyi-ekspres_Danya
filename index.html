@@ -1441,7 +1441,7 @@
                     ❓ ЯК ГРАТИ?
                 </button>
 
-                <button id="accuseBtn" class="btn-crimson" onclick="openAccuseModal()" disabled title="Спочатку збери 4 картки алібі">
+                <button id="accuseBtn" class="btn-crimson" onclick="openAccuseModal()" disabled title="Збери 4 картки алібі або відвідай усі 6 локацій">
                     🎯 Я ЗНАЮ, ХТО ЦЕ!
                 </button>
             </aside>
@@ -1691,6 +1691,15 @@
             return null;
         }
 
+        // Єдина умова доступу до фінального звинувачення для кнопки та модального вікна.
+        // Основний шлях — зібрати 4 різні картки алібі. Резервний — відвідати всі 6 локацій,
+        // щоб гра не блокувала фінал через помилку обліку однієї з карток.
+        function canMakeAccusation() {
+            const uniqueAlibis = new Set(state.openedAlibis.map(item => item.suspect && item.suspect.id).filter(Boolean));
+            const allLocationsVisited = state.visitedLocs.size >= LOCATIONS.length;
+            return (uniqueAlibis.size >= 4 || allLocationsVisited) && !state.rolling && !state.gameOver;
+        }
+
         function updateMoveControls() {
             const rollBtn = document.getElementById('rollBtn');
             const accuseBtn = document.getElementById('accuseBtn');
@@ -1698,7 +1707,7 @@
             const dicePointer = document.getElementById('dicePointer');
             if (dicePointer) dicePointer.hidden = state.hasRolled || state.gameOver;
             if (accuseBtn) {
-                const canAccuse = state.openedAlibis.length === 4 && !state.rolling && !state.gameOver;
+                const canAccuse = canMakeAccusation();
                 accuseBtn.disabled = !canAccuse;
                 accuseBtn.title = canAccuse ? 'Усі 4 картки алібі зібрано — час назвати підозрюваного!' : 'Спочатку збери 4 картки алібі та дочекайся завершення кидка';
                 if (canAccuse) {
@@ -1953,7 +1962,7 @@
         }
 
         function openAccuseModal() {
-            if (state.gameOver || state.rolling || state.openedAlibis.length !== 4) return;
+            if (!canMakeAccusation()) return;
             const buttons = SUSPECTS.map(s => `
                 <button class="accuse-btn" onclick="checkAccusation('${s.id}')">
                     <span class="em">${s.emoji}</span>
@@ -1975,7 +1984,7 @@
         }
 
         function checkAccusation(suspectId) {
-            if (state.gameOver || state.rolling || state.openedAlibis.length !== 4) return;
+            if (!canMakeAccusation()) return;
             const s = getSuspect(suspectId);
             if (!s) return;
             if (suspectId === state.culpritId) {
