@@ -1698,9 +1698,13 @@
             const dicePointer = document.getElementById('dicePointer');
             if (dicePointer) dicePointer.hidden = state.hasRolled || state.gameOver;
             if (accuseBtn) {
-                const canAccuse = state.openedAlibis.length === 4 && state.movesRemaining === 0 && !state.rolling && !state.gameOver;
+                const canAccuse = state.openedAlibis.length === 4 && !state.rolling && !state.gameOver;
                 accuseBtn.disabled = !canAccuse;
-                accuseBtn.title = canAccuse ? 'Усі 4 картки алібі зібрано — час назвати підозрюваного!' : 'Спочатку збери 4 картки алібі та заверши поточний хід';
+                accuseBtn.title = canAccuse ? 'Усі 4 картки алібі зібрано — час назвати підозрюваного!' : 'Спочатку збери 4 картки алібі та дочекайся завершення кидка';
+                if (canAccuse) {
+                    const hint = document.getElementById('diceHint');
+                    if (hint) hint.textContent = 'Усі 4 картки алібі зібрано! Можеш уже натиснути «Я ЗНАЮ, ХТО ЦЕ!» і розкрити справу.';
+                }
             }
             renderMap();
         }
@@ -1949,7 +1953,7 @@
         }
 
         function openAccuseModal() {
-            if (state.gameOver || state.rolling || state.movesRemaining > 0 || state.openedAlibis.length !== 4) return;
+            if (state.gameOver || state.rolling || state.openedAlibis.length !== 4) return;
             const buttons = SUSPECTS.map(s => `
                 <button class="accuse-btn" onclick="checkAccusation('${s.id}')">
                     <span class="em">${s.emoji}</span>
@@ -1971,7 +1975,7 @@
         }
 
         function checkAccusation(suspectId) {
-            if (state.gameOver || state.rolling || state.movesRemaining > 0 || state.openedAlibis.length !== 4) return;
+            if (state.gameOver || state.rolling || state.openedAlibis.length !== 4) return;
             const s = getSuspect(suspectId);
             if (!s) return;
             if (suspectId === state.culpritId) {
