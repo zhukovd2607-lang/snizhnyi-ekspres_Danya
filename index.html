@@ -540,6 +540,44 @@
             cursor: not-allowed;
         }
 
+        .dice-pointer {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            margin: 11px auto 2px;
+            padding: 7px 12px;
+            width: fit-content;
+            max-width: 100%;
+            border: 1px solid rgba(255, 224, 102, .72);
+            border-radius: 999px;
+            background: linear-gradient(135deg, rgba(255, 224, 102, .20), rgba(245, 197, 66, .09));
+            color: #fff0b7;
+            font-size: 12px;
+            font-weight: 900;
+            letter-spacing: .2px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,.16), inset 0 1px 0 rgba(255,255,255,.12);
+            animation: dicePointerPulse 1.25s ease-in-out infinite;
+        }
+        .dice-pointer[hidden] { display: none !important; }
+        .dice-pointer-arrow {
+            display: inline-block;
+            color: #ffe066;
+            font-size: 18px;
+            line-height: 1;
+            text-shadow: 0 2px 5px rgba(0,0,0,.3);
+            animation: dicePointerBounce .7s ease-in-out infinite alternate;
+        }
+        @keyframes dicePointerPulse {
+            0%, 100% { transform: translateY(0); filter: brightness(1); }
+            50% { transform: translateY(-2px); filter: brightness(1.18); }
+        }
+        @keyframes dicePointerBounce {
+            from { transform: translateY(2px); }
+            to { transform: translateY(-3px); }
+        }
+
         .dice-hint {
             margin-top: 8px;
             font-size: 12px;
@@ -926,6 +964,7 @@
         .loc-node:disabled { opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
         .loc-node.reachable .loc-building { border-color: #ffe066; }
         .loc-node.visited .loc-building { border-color: #55d98a; }
+        .loc-node.visited.reachable .loc-building { border-color: #8bd5ff; box-shadow: 0 0 0 3px rgba(125,211,252,.28), 0 8px 18px rgba(0,0,0,.3); }
         .btn-crimson { transition: transform .15s ease, filter .15s ease; }
         .btn-crimson:hover { transform: translateY(-2px); filter: brightness(1.08); }
         @media (max-width: 650px) {
@@ -1140,6 +1179,109 @@
             .loc-node .loc-badge { font-size: 9px; }
         }
 
+
+
+        /* Оновлений вигляд кнопок ігрового поля */
+        .header-controls .icon-btn {
+            min-width: 42px;
+            min-height: 42px;
+            padding: 7px 11px;
+            border: 1.5px solid rgba(255, 231, 181, .82);
+            border-radius: 14px;
+            color: #fff8e8;
+            background: linear-gradient(145deg, rgba(67, 105, 119, .98), rgba(25, 57, 73, .98));
+            box-shadow: 0 3px 0 #102c3b, 0 6px 12px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22);
+            font-size: 17px;
+            transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+        }
+        .header-controls .icon-btn:hover {
+            background: linear-gradient(145deg, #587f8c, #254b5d);
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 0 #102c3b, 0 9px 16px rgba(0,0,0,.3);
+        }
+        .header-controls .icon-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #102c3b; }
+
+        .dice-zone .btn-gold {
+            min-height: 54px;
+            padding: 12px 17px;
+            border: 2px solid #fff1c9;
+            border-radius: 15px;
+            background: linear-gradient(180deg, #fff0b7 0%, #f4c96e 52%, #d99b43 100%);
+            color: #563719;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: .45px;
+            text-shadow: 0 1px 0 rgba(255,255,255,.65);
+            box-shadow: 0 5px 0 #95632e, 0 9px 17px rgba(0,0,0,.28), inset 0 1px 0 #fff9e7;
+            transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+        }
+        .dice-zone .btn-gold:hover:not(:disabled) {
+            filter: brightness(1.07);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #95632e, 0 12px 20px rgba(0,0,0,.32), inset 0 1px 0 #fff9e7;
+        }
+        .dice-zone .btn-gold:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #95632e, 0 4px 8px rgba(0,0,0,.22);
+        }
+
+        .right-panel > .btn-help,
+        .right-panel > .btn-crimson {
+            min-height: 52px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: .65px;
+            transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+        }
+        .right-panel > .btn-help {
+            margin: 3px 0 0;
+            padding: 13px 16px;
+            border: 1.5px solid #c6e9f3;
+            color: #f3fbff;
+            background: linear-gradient(145deg, #54879a 0%, #28566d 55%, #183b52 100%);
+            box-shadow: 0 5px 0 #102d40, 0 8px 16px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.22);
+            text-shadow: 0 1px 2px rgba(0,0,0,.25);
+        }
+        .right-panel > .btn-help:hover {
+            filter: brightness(1.12);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #102d40, 0 11px 19px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.25);
+        }
+        .right-panel > .btn-crimson {
+            padding: 14px 16px;
+            border: 2px solid #ffe4b2;
+            color: #fffaf2;
+            background: linear-gradient(180deg, #e97865 0%, #c94d43 55%, #a83235 100%);
+            box-shadow: 0 5px 0 #76252b, 0 9px 18px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.24);
+            text-shadow: 0 1px 2px rgba(70,0,0,.28);
+        }
+        .right-panel > .btn-crimson:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #76252b, 0 12px 20px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.26);
+        }
+        .right-panel > .btn-crimson:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #76252b; }
+        .right-panel > .btn-crimson:disabled {
+            opacity: .48;
+            filter: grayscale(.35);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 3px 0 #76252b, 0 5px 10px rgba(0,0,0,.2);
+        }
+        .header-controls .icon-btn:focus-visible,
+        .dice-zone .btn-gold:focus-visible,
+        .right-panel > .btn-help:focus-visible,
+        .right-panel > .btn-crimson:focus-visible {
+            outline: 3px solid #fff2bd;
+            outline-offset: 3px;
+        }
+        @media (max-width: 650px) {
+            .dice-zone .btn-gold { min-height: 48px; padding: 10px 12px; font-size: 12px; }
+            .right-panel > .btn-help, .right-panel > .btn-crimson { min-height: 48px; font-size: 13px; }
+        }
+
     </style>
 </head>
 <body>
@@ -1264,6 +1406,10 @@
                             КИДАТИ КУБИК
                         </button>
                     </div>
+                    <div id="dicePointer" class="dice-pointer" aria-live="polite">
+                        <span class="dice-pointer-arrow" aria-hidden="true">⬆</span>
+                        <span>Твій перший хід — кидай кубик!</span>
+                    </div>
                     <div id="diceHint" class="dice-hint">
                         Натисни кнопку, щоб отримати підказку або хід!
                     </div>
@@ -1295,7 +1441,7 @@
                     ❓ ЯК ГРАТИ?
                 </button>
 
-                <button class="btn-crimson" onclick="openAccuseModal()">
+                <button id="accuseBtn" class="btn-crimson" onclick="openAccuseModal()" disabled title="Спочатку збери 4 картки алібі">
                     🎯 Я ЗНАЮ, ХТО ЦЕ!
                 </button>
             </aside>
@@ -1397,8 +1543,11 @@
             rolling: false,
             movesRemaining: 0,
             freeMove: false,
+            hasRolled: false,
             suggestedLocId: null
         };
+
+        let diceRollTimer = null;
 
         /* =========================================================
            3. WEB AUDIO API (Festive Chimes)
@@ -1453,6 +1602,12 @@
         }
 
         function startNewGame() {
+            // Якщо перезапустити гру під час анімації кубика, старий таймер
+            // не повинен змінити стан уже нової партії.
+            if (diceRollTimer) {
+                clearInterval(diceRollTimer);
+                diceRollTimer = null;
+            }
             closeModal();
             document.querySelectorAll('.confetti').forEach(el => el.remove());
 
@@ -1483,18 +1638,17 @@
             state.minutesPassed = 0;
             state.gameOver = false;
             state.rolling = false;
-            state.movesRemaining = 1;
-            state.freeMove = true;
+            state.movesRemaining = 0;
+            state.freeMove = false;
+            state.hasRolled = false;
             state.suggestedLocId = null;
 
             document.getElementById('diceSymbol').textContent = '🎲';
-            document.getElementById('diceSub').textContent = 'СТАРТ';
-            document.getElementById('rollBtn').disabled = true;
-            document.getElementById('diceHint').textContent = 'Старт! Обери сусідню локацію. Перший перехід без витрати часу.';
-            document.getElementById('rollBtn').disabled = false;
-            document.getElementById('mapStatus').textContent = '🔍 Кидай кубик або клікай на будь-яку локацію!';
+            document.getElementById('diceSub').textContent = 'ТВІЙ ХІД';
+            document.getElementById('diceHint').textContent = 'Кинь кубик, щоб розпочати розслідування!';
+            document.getElementById('mapStatus').textContent = '🎲 Розслідування починається! Натисни «КИДАТИ КУБИК».';
 
-            renderMap();
+            updateMoveControls();
             renderSuspects();
             renderAlibiStrip();
             updateClock();
@@ -1516,8 +1670,10 @@
         }
 
         function getReachableLocIds() {
-            if (state.movesRemaining <= 0 || !state.currentLocId) return new Set();
-            return new Set(getNeighbors(state.currentLocId).filter(id => !state.visitedLocs.has(id)));
+            // Дозволяємо проходити через уже відвідані локації, інакше гравець
+            // може опинитися в глухому куті й не дістатися до решти карти.
+            if (state.movesRemaining <= 0 || !state.currentLocId || state.gameOver || state.rolling) return new Set();
+            return new Set(getNeighbors(state.currentLocId));
         }
 
         function getFirstStepToUnvisited() {
@@ -1537,7 +1693,15 @@
 
         function updateMoveControls() {
             const rollBtn = document.getElementById('rollBtn');
+            const accuseBtn = document.getElementById('accuseBtn');
             rollBtn.disabled = state.rolling || state.gameOver || state.movesRemaining > 0;
+            const dicePointer = document.getElementById('dicePointer');
+            if (dicePointer) dicePointer.hidden = state.hasRolled || state.gameOver;
+            if (accuseBtn) {
+                const canAccuse = state.openedAlibis.length === 4 && state.movesRemaining === 0 && !state.rolling && !state.gameOver;
+                accuseBtn.disabled = !canAccuse;
+                accuseBtn.title = canAccuse ? 'Усі 4 картки алібі зібрано — час назвати підозрюваного!' : 'Спочатку збери 4 картки алібі та заверши поточний хід';
+            }
             renderMap();
         }
 
@@ -1576,11 +1740,11 @@
                 const btn = document.createElement('button');
                 btn.type = 'button';
                 const canReach = getReachableLocIds().has(loc.id);
-                btn.className = `loc-node ${visited ? 'visited' : (canReach ? 'reachable' : (state.movesRemaining > 0 ? 'unavailable' : ''))}`;
+                btn.className = `loc-node ${visited ? 'visited' : ''} ${canReach ? 'reachable' : (state.movesRemaining > 0 ? 'unavailable' : '')}`.trim();
                 btn.style.left = loc.x + '%';
                 btn.style.top = loc.y + '%';
-                btn.disabled = state.gameOver || visited || !canReach || state.movesRemaining <= 0;
-                btn.setAttribute('aria-label', `${loc.name}${visited ? ', перевірено' : (canReach ? ', доступна' : ', недоступна')}`);
+                btn.disabled = state.gameOver || state.rolling || !canReach || state.movesRemaining <= 0;
+                btn.setAttribute('aria-label', `${loc.name}${visited ? (canReach ? ', перевірено, можна пройти повторно' : ', перевірено') : (canReach ? ', доступна' : ', недоступна')}`);
                 btn.onclick = () => visitLocation(loc.id);
 
                 btn.innerHTML = `
@@ -1589,7 +1753,7 @@
                         <span class="loc-subicon">${loc.sub}</span>
                     </div>
                     <div class="wooden-sign">${loc.name}</div>
-                    <div class="loc-badge">${visited ? '✓ Перевірено' : (canReach && state.movesRemaining > 0 ? '➜ Можна перейти' : (state.movesRemaining > 0 ? '⛔ Не можна' : 'Очікування ходу'))}</div>
+                    <div class="loc-badge">${visited ? (canReach && state.movesRemaining > 0 ? '↪ Можна пройти' : '✓ Перевірено') : (canReach && state.movesRemaining > 0 ? '➜ Можна перейти' : (state.movesRemaining > 0 ? '⛔ Не можна' : 'Очікування ходу'))}</div>
                 `;
                 layer.appendChild(btn);
             });
@@ -1654,7 +1818,9 @@
            ========================================================= */
         function rollDice() {
             if (state.rolling || state.gameOver || state.movesRemaining > 0) return;
+            state.hasRolled = true;
             state.rolling = true;
+            updateMoveControls();
             const box = document.getElementById('diceBox');
             const sym = document.getElementById('diceSymbol');
             const sub = document.getElementById('diceSub');
@@ -1663,13 +1829,14 @@
             playTone(380, 0.08, 'triangle');
 
             let ticks = 0;
-            const timer = setInterval(() => {
+            diceRollTimer = setInterval(() => {
                 const face = DICE_FACES[Math.floor(Math.random() * DICE_FACES.length)];
                 sym.textContent = face.sym;
                 sub.textContent = '...';
                 ticks++;
                 if (ticks >= 9) {
-                    clearInterval(timer);
+                    clearInterval(diceRollTimer);
+                    diceRollTimer = null;
                     box.classList.remove('dice-rolling');
                     const finalFace = DICE_FACES[Math.floor(Math.random() * DICE_FACES.length)];
                     sym.textContent = finalFace.sym;
@@ -1691,7 +1858,7 @@
                         state.movesRemaining = next ? 1 : 0;
                         state.suggestedLocId = next || null;
                         document.getElementById('diceHint').textContent = next
-                            ? `🔍 Підказка! Найближча неперевірена локація: «${getLoc(next).name}». Перейди туди.`
+                            ? `🔍 Підказка! Щоб дістатися до ще не перевіреної локації, спершу перейди до «${getLoc(next).name}». Обери цю локацію на карті.`
                             : 'Усі локації вже перевірено! Час розкрити справу.';
                     }
                     if (state.movesRemaining > 0 && getReachableLocIds().size === 0) {
@@ -1705,10 +1872,11 @@
         }
 
         function visitLocation(locId) {
-            if (state.gameOver || state.movesRemaining <= 0) return;
+            if (state.gameOver || state.rolling || state.movesRemaining <= 0) return;
             const reachable = getReachableLocIds();
-            if (!reachable.has(locId) || state.visitedLocs.has(locId)) return;
+            if (!reachable.has(locId)) return;
             const wasFreeMove = state.freeMove;
+            const alreadyVisited = state.visitedLocs.has(locId);
             state.currentLocId = locId;
             state.movesRemaining = Math.max(0, state.movesRemaining - 1);
             state.freeMove = false;
@@ -1716,12 +1884,20 @@
             playTone(587.33, 0.14, 'triangle');
 
             const loc = getLoc(locId);
-            const alreadyVisited = state.visitedLocs.has(locId);
-            if (!alreadyVisited) {
-                state.visitedLocs.add(locId);
-                if (!wasFreeMove) state.minutesPassed = Math.min(60, state.minutesPassed + 10);
-                updateClock();
+            if (alreadyVisited) {
+                // Повторний перехід — лише рух фішки: без повторної картки алібі,
+                // події або додаткової витрати ігрового часу.
+                document.getElementById('mapStatus').textContent = `Ти проходиш через уже досліджену локацію: ${loc.name}.`;
+                document.getElementById('diceHint').textContent = state.movesRemaining > 0
+                    ? `Залишилося переходів: ${state.movesRemaining}. Обери наступну сусідню локацію.`
+                    : 'Хід завершено! Кидай кубик, щоб продовжити розслідування.';
+                updateMoveControls();
+                return;
             }
+
+            state.visitedLocs.add(locId);
+            if (!wasFreeMove) state.minutesPassed = Math.min(60, state.minutesPassed + 10);
+            updateClock();
 
             const ev = state.locEvents[locId];
             if (ev.type === 'alibi') {
@@ -1773,7 +1949,7 @@
         }
 
         function openAccuseModal() {
-            if (state.gameOver) return;
+            if (state.gameOver || state.rolling || state.movesRemaining > 0 || state.openedAlibis.length !== 4) return;
             const buttons = SUSPECTS.map(s => `
                 <button class="accuse-btn" onclick="checkAccusation('${s.id}')">
                     <span class="em">${s.emoji}</span>
@@ -1795,10 +1971,12 @@
         }
 
         function checkAccusation(suspectId) {
+            if (state.gameOver || state.rolling || state.movesRemaining > 0 || state.openedAlibis.length !== 4) return;
             const s = getSuspect(suspectId);
+            if (!s) return;
             if (suspectId === state.culpritId) {
                 state.gameOver = true;
-                document.getElementById('rollBtn').disabled = true;
+                updateMoveControls();
                 playWinFanfare();
                 launchConfetti();
                 showModal(`
@@ -1832,6 +2010,8 @@
 
         function closeModal() {
             document.getElementById('modalOverlay').classList.remove('open');
+            // Після закриття картки оновлюємо доступність ходів і фінального звинувачення.
+            if (typeof state !== 'undefined') updateMoveControls();
         }
 
         function launchConfetti() {
