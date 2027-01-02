@@ -1997,6 +1997,13 @@
             const hero = getRandomLocationHero();
             const heroPanel = makeHeroEncounterPanel(hero);
 
+            // У блокноті закреслюємо саме того персонажа, чиє відео відкрили.
+            // ID героїв у CHARACTER_VIDEOS відповідають ID у SUSPECTS.
+            if (SUSPECTS.some(suspect => suspect.id === hero.id)) {
+                state.checkedSuspects.add(hero.id);
+                renderSuspects();
+            }
+
             if (!alreadyVisited) {
                 state.visitedLocs.add(locId);
                 if (!wasFreeMove) state.minutesPassed = Math.min(60, state.minutesPassed + 10);
@@ -2006,9 +2013,7 @@
                 const ev = state.locEvents[locId];
                 if (ev && ev.type === 'alibi') {
                     const suspect = getSuspect(ev.suspectId);
-                    state.checkedSuspects.add(suspect.id);
                     state.openedAlibis.push({ suspect, locName: loc.name });
-                    renderSuspects();
                     renderAlibiStrip();
                     playChime();
                 } else if (ev && ev.type === 'hint') {
@@ -2098,10 +2103,10 @@
             const videoId = mount.dataset.videoId;
             encounterVideoPlayer = new YT.Player('heroEncounterVideo', {
                 width: '100%', height: '100%', videoId: videoId,
-                playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, controls: 1 },
+                playerVars: { autoplay: 1, mute: 0, playsinline: 1, rel: 0, controls: 1 },
                 events: {
                     onReady: function (event) {
-                        try { event.target.mute(); event.target.playVideo(); } catch (e) {}
+                        try { event.target.unMute(); event.target.setVolume(100); event.target.playVideo(); } catch (e) {}
                     },
                     onStateChange: function (event) {
                         if (event.data === YT.PlayerState.ENDED) closeModal();
