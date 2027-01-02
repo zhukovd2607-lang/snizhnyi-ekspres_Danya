@@ -1747,14 +1747,8 @@
             const videoId = match[1];
             return `
                 <div class="video-embed-wrap">
-                    <iframe
-                        src="https://www.youtube-nocookie.com/embed/${videoId}"
-                        title="Video"
-                        loading="eager"
-                        referrerpolicy="strict-origin-when-cross-origin"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowfullscreen>
-                    </iframe>
+                    <div id="heroEncounterVideo" style="width:100%;aspect-ratio:16/9;background:#07152f;"
+                         data-video-id="${videoId}"></div>
                 </div>
             `;
         }
@@ -2094,13 +2088,48 @@
             }
         }
 
+        function createHeroEncounterPlayer() {
+            const mount = document.getElementById('heroEncounterVideo');
+            if (!mount || !window.YT || !window.YT.Player) return;
+            if (encounterVideoPlayer) {
+                try { encounterVideoPlayer.destroy(); } catch (e) {}
+                encounterVideoPlayer = null;
+            }
+            const videoId = mount.dataset.videoId;
+            encounterVideoPlayer = new YT.Player('heroEncounterVideo', {
+                width: '100%', height: '100%', videoId: videoId,
+                playerVars: { autoplay: 1, mute: 1, playsinline: 1, rel: 0, controls: 1 },
+                events: {
+                    onReady: function (event) {
+                        try { event.target.mute(); event.target.playVideo(); } catch (e) {}
+                    },
+                    onStateChange: function (event) {
+                        if (event.data === YT.PlayerState.ENDED) closeModal();
+                    },
+                    onError: function () {
+                        const mount = document.getElementById('heroEncounterVideo');
+                        if (mount) mount.innerHTML = '<div style="color:white;padding:20px;text-align:center;">Це відео не вдалося відтворити у віконечку.</div>';
+                    }
+                }
+            });
+        }
+
         function showModal(html) {
             document.getElementById('modalCard').innerHTML = html;
             document.getElementById('modalOverlay').classList.add('open');
+            if (document.getElementById('heroEncounterVideo')) {
+                if (window.YT && window.YT.Player) createHeroEncounterPlayer();
+            }
         }
 
         function closeModal() {
             document.getElementById('modalOverlay').classList.remove('open');
+            if (encounterVideoPlayer) {
+                try { encounterVideoPlayer.stopVideo(); encounterVideoPlayer.destroy(); } catch (e) {}
+                encounterVideoPlayer = null;
+            }
+            const videoMount = document.getElementById('heroEncounterVideo');
+            if (videoMount) videoMount.innerHTML = '';
             // Після закриття картки оновлюємо доступність ходів і фінального звинувачення.
             if (typeof state !== 'undefined') updateMoveControls();
         }
@@ -2177,6 +2206,7 @@
         // відповідне відеовіконечко автоматично закривається.
         let introPlayer = null;
         let helpVideoPlayer = null;
+        let encounterVideoPlayer = null;
         let introStage = 'welcome'; // welcome -> howto -> closed
 
         function onYouTubeIframeAPIReady() {
@@ -2192,6 +2222,7 @@
                 });
             }
             if (document.getElementById('helpVideoOverlay')?.classList.contains('open')) createHowToPopupPlayer();
+            if (document.getElementById('heroEncounterVideo')) createHeroEncounterPlayer();
         }
 
 
