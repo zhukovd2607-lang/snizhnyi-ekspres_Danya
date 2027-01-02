@@ -880,6 +880,9 @@
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
 
+        .pukh-nastyk-icon { width: 1.15em; height: 1.15em; display: inline-block; vertical-align: -0.18em; flex: 0 0 auto; }
+        .detectives-avatars .pukh-nastyk-icon { width: 1.35em; height: 1.35em; vertical-align: -0.25em; }
+        .modal-emoji .pukh-nastyk-icon { width: 1.2em; height: 1.2em; }
         .modal-emoji {
             font-size: 52px;
             margin-bottom: 6px;
@@ -967,6 +970,50 @@
         .loc-node.visited.reachable .loc-building { border-color: #8bd5ff; box-shadow: 0 0 0 3px rgba(125,211,252,.28), 0 8px 18px rgba(0,0,0,.3); }
         .btn-crimson { transition: transform .15s ease, filter .15s ease; }
         .btn-crimson:hover { transform: translateY(-2px); filter: brightness(1.08); }
+        .video-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            width: 100%;
+            min-height: 43px;
+            margin: 4px 0 8px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 2px solid #c58c35;
+            background: linear-gradient(180deg, #ffe7a3 0%, #f2c45f 100%);
+            color: #4a2d1b;
+            font-size: 13px;
+            font-weight: 900;
+            text-decoration: none;
+            box-shadow: 0 3px 0 #9d672c;
+        }
+        .video-link-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .location-hero-card {
+            margin-bottom: 12px;
+            padding: 12px;
+            border: 2px solid #d8aa58;
+            border-radius: 16px;
+            background: linear-gradient(145deg, #fffdf5 0%, #e8f5fb 100%);
+            color: #17334b;
+        }
+        .location-hero-emoji { font-size: 38px; line-height: 1.1; }
+        .location-hero-kicker {
+            margin: 5px 0;
+            color: #9a6428;
+            font-size: 10px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: .4px;
+        }
+        .location-hero-copy {
+            margin: 0 0 8px;
+            color: #40566b;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .location-hero-card .modal-title { margin-bottom: 5px; }
+
         @media (max-width: 650px) {
             .app-shell { padding: 7px; }
             .map-frame { min-height: 590px; }
@@ -1375,7 +1422,7 @@
                 <!-- Bottom-left Detectives Badge + Upload Custom Art Background -->
                 <div class="map-bottom-left">
                     <div class="detectives-badge">
-                        <div class="detectives-avatars">👦🐱</div>
+                        <div class="detectives-avatars">👦${CAT_ICON}</div>
                         <div class="detectives-text">
                             <strong>Данька та Пухнастик • Слідчі</strong>
                             <span>Знайди забудька та врятуй свято!</span>
@@ -1476,6 +1523,9 @@
             ['workshop', 'tree']
         ];
 
+        // Пухнастик — власна чорно-біла іконка замість стандартного емодзі.
+        const CAT_ICON = `<svg class="pukh-nastyk-icon" viewBox="0 0 64 64" role="img" aria-label="Чорно-білий котик"><path fill="#171923" d="M9 25 8 7l16 10c5-2 11-2 16 0L56 7l-1 19c3 5 4 10 3 16-2 12-12 19-26 19S8 54 6 42c-1-6 0-12 3-17Z"/><path fill="#fff" d="M15 34c2-8 9-12 17-12 9 0 16 5 18 13 2 9-5 18-18 18S13 44 15 34Z"/><path fill="#171923" d="M19 31c3-4 8-5 12-2v10c-5 3-11 0-12-4Zm26 0c-3-4-8-5-12-2v10c5 3 11 0 12-4Z"/><path fill="#f5a3b5" d="m28 43 4-3 4 3-4 4Z"/><path fill="none" stroke="#171923" stroke-width="1.8" stroke-linecap="round" d="m24 45-10 2m10 1-9 5m25-8 10 2m-10 1 9 5"/></svg>`;
+
         const SUSPECTS = [
             {
                 id: 'rudolf',
@@ -1512,12 +1562,28 @@
             {
                 id: 'cat',
                 name: 'Кіт Пухнастик',
-                emoji: '🐱',
+                emoji: CAT_ICON,
                 shortAlibi: 'Грався біля ялинки',
                 fullAlibi: 'Мур-мяу! Я дивився на вогники ялинки і грів лапки! Мішка я не чіпав!',
                 winStory: 'Кіт Пухнастик почув, як усередині мішка щось весело дзенькає, і подумав, що це нова велика іграшка для котиків!'
             }
         ];
+
+        // Випадкові герої, які можуть зустрітися на будь-якій локації.
+        const CHARACTER_VIDEOS = [
+            { id: 'rudolf', name: 'Олень Рудольф', emoji: '🦌', url: 'https://youtu.be/c8LdB-bjiek' },
+            { id: 'cat', name: 'Кіт Пухнастик', emoji: CAT_ICON, url: 'https://youtu.be/JJdQ7XxxdMA' },
+            { id: 'misha', name: 'Ведмедик Міша', emoji: '🐻', url: 'https://youtu.be/IWD2utZ_nMo' },
+            { id: 'olaf', name: 'Сніговик Олаф', emoji: '☃️', url: 'https://youtu.be/Cy80DTyjI-M' },
+            { id: 'alice', name: 'Лисичка Аліса', emoji: '🦊', url: 'https://youtu.be/tfZy7J4lVpw' }
+        ];
+
+        const STORY_VIDEOS = {
+            hint: 'https://youtu.be/JJdQ7XxxdMA',
+            snowstorm: 'https://youtu.be/Nnl6Lw-YuQs',
+            correct: 'https://youtu.be/QL6YCUU8fTo',
+            incorrect: 'https://youtu.be/GgzKPOk7kmc'
+        };
 
         const DICE_FACES = [
             { sym: '1', label: '1 крок', type: 'move', steps: 1 },
@@ -1544,7 +1610,8 @@
             movesRemaining: 0,
             freeMove: false,
             hasRolled: false,
-            suggestedLocId: null
+            suggestedLocId: null,
+            lastEncounterHeroId: null
         };
 
         let diceRollTimer = null;
@@ -1642,6 +1709,7 @@
             state.freeMove = false;
             state.hasRolled = false;
             state.suggestedLocId = null;
+            state.lastEncounterHeroId = null;
 
             document.getElementById('diceSymbol').textContent = '🎲';
             document.getElementById('diceSub').textContent = 'ТВІЙ ХІД';
@@ -1660,6 +1728,31 @@
            ========================================================= */
         function getLoc(id) { return LOCATIONS.find(l => l.id === id); }
         function getSuspect(id) { return SUSPECTS.find(s => s.id === id); }
+
+        function getRandomLocationHero() {
+            // Не повторюємо героя двічі поспіль, але кожен може з'являтися знову пізніше.
+            let choices = CHARACTER_VIDEOS.filter(hero => hero.id !== state.lastEncounterHeroId);
+            if (choices.length === 0) choices = CHARACTER_VIDEOS;
+            const hero = choices[Math.floor(Math.random() * choices.length)];
+            state.lastEncounterHeroId = hero.id;
+            return hero;
+        }
+
+        function makeVideoLink(url, label) {
+            return `<a class="video-link-btn" href="${url}" target="_blank" rel="noopener noreferrer">▶ ${label}</a>`;
+        }
+
+        function makeHeroEncounterPanel(hero, loc) {
+            return `
+                <div class="location-hero-card">
+                    <div class="location-hero-emoji">${hero.emoji}</div>
+                    <div class="location-hero-kicker">Випадкова зустріч • ${loc.name}</div>
+                    <h3 class="modal-title">${hero.name}</h3>
+                    <p class="location-hero-copy">На цій локації ти зустрів цього героя. Натисни нижче, щоб переглянути його відео.</p>
+                    ${makeVideoLink(hero.url, `Відео: ${hero.name}`)}
+                </div>
+            `;
+        }
 
         function getNeighbors(locId) {
             return PATHS.reduce((all, edge) => {
@@ -1888,6 +1981,7 @@
             if (state.gameOver || state.rolling || state.movesRemaining <= 0) return;
             const reachable = getReachableLocIds();
             if (!reachable.has(locId)) return;
+
             const wasFreeMove = state.freeMove;
             const alreadyVisited = state.visitedLocs.has(locId);
             state.currentLocId = locId;
@@ -1897,13 +1991,20 @@
             playTone(587.33, 0.14, 'triangle');
 
             const loc = getLoc(locId);
+            const hero = getRandomLocationHero();
+            const heroPanel = makeHeroEncounterPanel(hero, loc);
+
             if (alreadyVisited) {
-                // Повторний перехід — лише рух фішки: без повторної картки алібі,
-                // події або додаткової витрати ігрового часу.
+                // Повторний перехід не повторює алібі чи сюжетну подію,
+                // але на локації може зустрітися інший випадковий герой.
                 document.getElementById('mapStatus').textContent = `Ти проходиш через уже досліджену локацію: ${loc.name}.`;
                 document.getElementById('diceHint').textContent = state.movesRemaining > 0
                     ? `Залишилося переходів: ${state.movesRemaining}. Обери наступну сусідню локацію.`
                     : 'Хід завершено! Кидай кубик, щоб продовжити розслідування.';
+                showModal(`
+                    ${heroPanel}
+                    <button class="btn-gold" style="width:100%; margin-top:12px;" onclick="closeModal()">Повернутися до гри</button>
+                `);
                 updateMoveControls();
                 return;
             }
@@ -1915,13 +2016,12 @@
             const ev = state.locEvents[locId];
             if (ev.type === 'alibi') {
                 const s = getSuspect(ev.suspectId);
-                if (!alreadyVisited) {
-                    state.checkedSuspects.add(s.id);
-                    state.openedAlibis.push({ suspect: s, locName: loc.name });
-                    renderSuspects();
-                    renderAlibiStrip();
-                }
+                state.checkedSuspects.add(s.id);
+                state.openedAlibis.push({ suspect: s, locName: loc.name });
+                renderSuspects();
+                renderAlibiStrip();
                 showModal(`
+                    ${heroPanel}
                     <div class="modal-emoji">${s.emoji}</div>
                     <div class="modal-tag">Алібі • ${loc.name}</div>
                     <h3 class="modal-title">${s.name}</h3>
@@ -1934,19 +2034,23 @@
                 playChime();
             } else if (ev.type === 'snowstorm') {
                 showModal(`
+                    ${heroPanel}
                     <div class="modal-emoji">❄️</div>
                     <div class="modal-tag" style="background:#0284c7;">Снігова заметіль • ${loc.name}</div>
                     <h3 class="modal-title">Ого, сніжки літають!</h3>
                     <div class="modal-text">${ev.text}</div>
-                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Рушаємо далі!</button>
+                    ${makeVideoLink(STORY_VIDEOS.snowstorm, 'Переглянути відео «Заметіль»')}
+                    <button class="btn-gold" style="width:100%; margin-top:10px;" onclick="closeModal()">Рушаємо далі!</button>
                 `);
             } else {
                 showModal(`
-                    <div class="modal-emoji">🐱</div>
+                    ${heroPanel}
+                    <div class="modal-emoji">${CAT_ICON}</div>
                     <div class="modal-tag" style="background:#b45309;">Підказка від Пухнастика</div>
                     <h3 class="modal-title">Секретний слід!</h3>
                     <div class="modal-text">${ev.text}</div>
-                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Дякую, Пухнастику!</button>
+                    ${makeVideoLink(STORY_VIDEOS.hint, 'Переглянути підказку від Пухнастика')}
+                    <button class="btn-gold" style="width:100%; margin-top:10px;" onclick="closeModal()">Дякую, Пухнастику!</button>
                 `);
                 playChime();
             }
@@ -1954,7 +2058,7 @@
             if (state.movesRemaining > 0 && getReachableLocIds().size === 0) state.movesRemaining = 0;
             document.getElementById('mapStatus').textContent = `Ти зараз у локації: ${loc.name}`;
             if (state.movesRemaining > 0) {
-                document.getElementById('diceHint').textContent = `Залишилося переходів: ${state.movesRemaining}. Обери сусідню підсвічену локацію.`;
+                document.getElementById('diceHint').textContent = `Залишилося переходів: ${state.movesRemaining}. Обери наступну сусідню підсвічену локацію.`;
             } else {
                 document.getElementById('diceHint').textContent = 'Хід завершено! Кидай кубик, щоб продовжити розслідування.';
             }
@@ -1998,9 +2102,10 @@
                     <h3 class="modal-title">УРА! Ти знайшов мішок!</h3>
                     <div class="modal-text">${s.winStory}</div>
                     <p style="font-size:13px; font-weight:800; color:#c0392b; margin-bottom:14px;">
-                        👦 Данька і 🐱 Пухнастик вітають тебе з перемогою!
+                        👦 Данька і ${CAT_ICON} Пухнастик вітають тебе з перемогою!
                     </p>
-                    <button class="btn-crimson" onclick="startNewGame()">🔄 Нова гра</button>
+                    ${makeVideoLink(STORY_VIDEOS.correct, 'Переглянути переможний фінал')}
+                    <button class="btn-crimson" style="margin-top:12px;" onclick="startNewGame()">🔄 Нова гра</button>
                 `);
             } else {
                 state.checkedSuspects.add(suspectId);
@@ -2011,7 +2116,8 @@
                     <div class="modal-text">
                         ${s.emoji} <strong>${s.name}</strong> точно не брав мішок — він допомагав готуватися до свята! Ми вже викреслили його у твоєму блокноті.
                     </div>
-                    <button class="btn-gold" style="width:100%;" onclick="closeModal()">Спробувати ще раз</button>
+                    ${makeVideoLink(STORY_VIDEOS.incorrect, 'Переглянути відео неправильної відповіді')}
+                    <button class="btn-gold" style="width:100%; margin-top:10px;" onclick="closeModal()">Спробувати ще раз</button>
                 `);
             }
         }
