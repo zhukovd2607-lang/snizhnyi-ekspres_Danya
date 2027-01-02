@@ -1613,7 +1613,9 @@
             freeMove: false,
             hasRolled: false,
             suggestedLocId: null,
-            lastEncounterHeroId: null
+            lastEncounterHeroId: null,
+            heroVideoQueue: [],
+            playedVideoIds: new Set()
         };
 
         let diceRollTimer = null;
@@ -1684,6 +1686,10 @@
             const shuffledSuspects = shuffle(SUSPECTS);
             state.culpritId = shuffledSuspects[0].id;
             const innocents = shuffledSuspects.slice(1); // 4 innocent suspects
+            // У цій партії показуємо відео лише чотирьох невинних героїв.
+            // Відео винуватця випадково не потрапляє до черги й не буде використане.
+            state.heroVideoQueue = shuffle(CHARACTER_VIDEOS.filter(hero => hero.id !== state.culpritId));
+            state.playedVideoIds = new Set();
 
             // Shuffle 6 locations: 4 get innocent alibis, 1 gets snowstorm, 1 gets hint from Cat
             const shuffledLocs = shuffle(LOCATIONS);
@@ -1731,13 +1737,9 @@
         function getLoc(id) { return LOCATIONS.find(l => l.id === id); }
         function getSuspect(id) { return SUSPECTS.find(s => s.id === id); }
 
-        function getRandomLocationHero() {
-            // Не повторюємо героя двічі поспіль, але кожен може з'являтися знову пізніше.
-            let choices = CHARACTER_VIDEOS.filter(hero => hero.id !== state.lastEncounterHeroId);
-            if (choices.length === 0) choices = CHARACTER_VIDEOS;
-            const hero = choices[Math.floor(Math.random() * choices.length)];
-            state.lastEncounterHeroId = hero.id;
-            return hero;
+        function getNextHeroVideo() {
+            // Черга містить рівно чотирьох невинних героїв; кожне відео використовується один раз.
+            return state.heroVideoQueue.length ? state.heroVideoQueue.shift() : null;
         }
 
         function makeVideoLink(url) {
@@ -1745,6 +1747,8 @@
             const match = String(url).match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/))([A-Za-z0-9_-]{11})/);
             if (!match) return '';
             const videoId = match[1];
+            if (state.playedVideoIds && state.playedVideoIds.has(videoId)) return '';
+            if (state.playedVideoIds) state.playedVideoIds.add(videoId);
             return `
                 <div class="video-embed-wrap">
                     <div id="heroEncounterVideo" style="width:100%;aspect-ratio:16/9;background:#07152f;"
@@ -1994,37 +1998,48 @@
             playTone(587.33, 0.14, 'triangle');
 
             const loc = getLoc(locId);
-            const hero = getRandomLocationHero();
-            const heroPanel = makeHeroEncounterPanel(hero);
+            let modalContent = '';
 
-            // У блокноті закреслюємо саме того персонажа, чиє відео відкрили.
-            // ID героїв у CHARACTER_VIDEOS відповідають ID у SUSPECTS.
-            if (SUSPECTS.some(suspect => suspect.id === hero.id)) {
-                state.checkedSuspects.add(hero.id);
-                renderSuspects();
-            }
-
+            // Подія та відео запускаються лише під час першого відвідування локації.
+            // Повторний візит не відтворює вже показані відео.
             if (!alreadyVisited) {
                 state.visitedLocs.add(locId);
                 if (!wasFreeMove) state.minutesPassed = Math.min(60, state.minutesPassed + 10);
                 updateClock();
 
-                // Алібі зараховується у блокноті, але у вікні показуємо тільки відео героя.
                 const ev = state.locEvents[locId];
                 if (ev && ev.type === 'alibi') {
+                    // На чотирьох локаціях з алібі показуємо по одному відео кожного невинного героя.
+                    const hero = getNextHeroVideo();
                     const suspect = getSuspect(ev.suspectId);
-                    state.openedAlibis.push({ suspect, locName: loc.name });
-                    renderAlibiStrip();
+                    if (hero) {
+                        state.checkedSuspects.add(hero.id);
+                        renderSuspects();
+                        modalContent = `<div class="hero-video-only">${makeHeroEncounterPanel(hero)}</div>`;
+                    }
+                    if (suspect) {
+                        state.openedAlibis.push({ suspect, locName: loc.name });
+                        renderAlibiStrip();
+                    }
+                    playChime();
+                } else if (ev && ev.type === 'snowstorm') {
+                    // Сюжетне відео заметілі не закреслює жодного підозрюваного.
+                    modalContent = `<div class="hero-video-only">${makeVideoLink(STORY_VIDEOS.snowstorm)}</div>`;
                     playChime();
                 } else if (ev && ev.type === 'hint') {
+                    // Підказка не є відео героя й не змінює позначки в блокноті.
+                    modalContent = `
+                        <div class="modal-emoji">🔍</div>
+                        <div class="modal-tag">Підказка від Пухнастика</div>
+                        <div class="modal-text">${ev.text}</div>
+                    `;
                     playChime();
                 }
-            }
 
-            showModal(`
-                <div class="hero-video-only">${heroPanel}</div>
-                <button class="btn-gold" style="width:100%; margin-top:12px;" onclick="closeModal()">✕</button>
-            `);
+                if (modalContent) {
+                    showModal(`${modalContent}<button class="btn-gold" style="width:100%; margin-top:12px;" onclick="closeModal()">✕</button>`);
+                }
+            }
 
             if (state.movesRemaining > 0 && getReachableLocIds().size === 0) state.movesRemaining = 0;
             document.getElementById('mapStatus').textContent = `Ти зараз у локації: ${loc.name}`;
